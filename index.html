@@ -127,7 +127,7 @@
 
     /* ───────── gallery ───────── */
     .gallery { padding-left: 0; padding-right: 0; padding-top: 1.6rem; padding-bottom: 3rem; background: var(--bg); }
-    .gallery .sec-title { margin-bottom: 1.2rem; }
+    .gallery .gal-title { font-family: var(--sans); font-weight: 500; font-size: clamp(1.45rem, 5.5vw, 1.7rem); letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; color: var(--ink); margin-bottom: 1.2rem; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; padding: 0 .6rem; }
     .cell { aspect-ratio: 3 / 4; border: 0; padding: 0; overflow: hidden; background: var(--paper); cursor: pointer; border-radius: 2px; position: relative; }
     .cell img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform .5s ease; }
@@ -283,7 +283,7 @@
 
     <!-- GALLERY -->
     <section class="gallery" id="gallery" aria-label="웨딩 갤러리">
-      <h2 class="sec-title big rv">웨딩 사진</h2>
+      <h2 class="sec-title gal-title rv">Wedding Photos</h2>
       <div class="grid" id="grid" aria-label="웨딩 갤러리">
         <button class="cell" type="button" aria-label="웨딩 사진 1"><img src="assets/gallery-01.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></button>
         <button class="cell" type="button" aria-label="웨딩 사진 2"><img src="assets/gallery-02.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></button>
