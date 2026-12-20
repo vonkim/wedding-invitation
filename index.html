@@ -116,11 +116,11 @@
     .message p + p { margin-top: 1.4rem; }
 
     /* ───────── family ───────── */
-    .people { display: grid; gap: 1.1rem; justify-items: center; padding-top: 1.4rem; padding-bottom: 3.4rem; background: var(--bg); }
-    .family-row { display: inline-flex; align-items: center; gap: .8rem; color: var(--ink); letter-spacing: .06em; }
-    .family-parents { font-size: 1.02rem; font-weight: 500; line-height: 1.55; text-align: right; }
-    .family-rel { font-size: .88rem; font-weight: 500; color: var(--muted); }
-    .family-name { font-size: 1.35rem; font-weight: 600; letter-spacing: .18em; padding-left: .18em; }
+    .people { display: grid; justify-items: center; padding-top: 1.4rem; padding-bottom: 3.4rem; background: var(--bg); }
+    .family { display: grid; grid-template-columns: auto auto; column-gap: 1.1rem; row-gap: 1rem; align-items: center; color: var(--ink); letter-spacing: .06em; }
+    .family-parents { font-size: 1.02rem; font-weight: 500; text-align: left; white-space: nowrap; }
+    .family-parents span { color: var(--muted); font-size: .9em; }
+    .family-name { font-size: 1.35rem; font-weight: 600; letter-spacing: .18em; padding-left: .18em; text-align: center; }
     .family-rule { width: 32px; height: 1px; background: var(--accent); opacity: .7; margin: .2rem 0 .6rem; }
 
     /* ───────── gallery ───────── */
@@ -194,7 +194,6 @@
     /* ───────── closing / footer ───────── */
     .closing { margin: 0; padding: 1.2rem 1.4rem .2rem; text-align: center; background: var(--bg); }
     .closing-frame { position: relative; display: block; width: min(56%, 250px); margin: 0 auto; }
-    .closing-frame::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 0 14px 4px #fff, inset 0 0 30px 2px #fff; }
     .closing img { display: block; width: 100%; height: auto; }
     .footer { padding: 1.2rem 1.4rem calc(4rem + env(safe-area-inset-bottom)); text-align: center; background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 500; font-size: 1rem; line-height: 1.7; }
     .footer .en-names { font-size: 1rem; letter-spacing: .06em; }
@@ -265,16 +264,12 @@
     <!-- FAMILY -->
     <section class="people" id="family">
       <div class="family-rule rv" aria-hidden="true"></div>
-      <p class="family-row rv">
-        <span class="family-parents">김태명<br>김민영</span>
-        <span class="family-rel">의 아들</span>
-        <span class="family-name">본</span>
-      </p>
-      <p class="family-row rv">
-        <span class="family-parents">권용웅<br>손경희</span>
-        <span class="family-rel">의 딸</span>
-        <span class="family-name">민성</span>
-      </p>
+      <div class="family rv">
+        <p class="family-parents">김태명 김민영<span>의 아들</span></p>
+        <p class="family-name">본</p>
+        <p class="family-parents">권용웅 손경희<span>의 딸</span></p>
+        <p class="family-name">민성</p>
+      </div>
     </section>
 
     <!-- GALLERY -->
@@ -325,15 +320,6 @@
         </button>
 
         <div class="transport-block">
-          <h3>[주차]</h3>
-          <p class="parking-free"><b>3시간 무료 주차</b> 가능</p>
-          <ul class="parking-lines">
-            <li><span class="lane blue" aria-hidden="true"></span>파란색 유도선<span class="arrow" aria-hidden="true">→</span>지하 3층 주차장</li>
-            <li><span class="lane pink" aria-hidden="true"></span>분홍색 유도선<span class="arrow" aria-hidden="true">→</span>타워주차장</li>
-          </ul>
-        </div>
-
-        <div class="transport-block">
           <h3>[네비게이션]</h3>
           <p>원하시는 앱을 선택하시면 길안내가 시작됩니다.</p>
           <div class="nav-apps">
@@ -341,6 +327,15 @@
             <a href="https://www.tmap.co.kr/tmap2/mobile/route.jsp?name=%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0&lon=127.0369&lat=37.4624" target="_blank" rel="noopener noreferrer">티맵</a>
             <a href="https://map.kakao.com/link/to/%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0,37.4624,127.0369" target="_blank" rel="noopener noreferrer">카카오네비</a>
           </div>
+        </div>
+
+        <div class="transport-block">
+          <h3>[주차]</h3>
+          <p class="parking-free"><b>3시간 무료 주차</b> 가능</p>
+          <ul class="parking-lines">
+            <li><span class="lane blue" aria-hidden="true"></span>파란색 유도선<span class="arrow" aria-hidden="true">→</span>지하 3층 주차장</li>
+            <li><span class="lane pink" aria-hidden="true"></span>분홍색 유도선<span class="arrow" aria-hidden="true">→</span>타워주차장</li>
+          </ul>
         </div>
 
         <div class="transport-block">
