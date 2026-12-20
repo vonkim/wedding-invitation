@@ -24,13 +24,13 @@
   <title>Von &amp; Minseong — Wedding Invitation</title>
   <meta name="description" content="2027.02.28 일요일 오전 11시 · 라시따시어터 1층 그랜드볼룸">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="본 ♥ 민성 결혼식에 초대합니다">
+  <meta property="og:title" content="김본 ♥ 권민성 결혼식에 초대합니다">
   <meta property="og:description" content="2027.02.28 일요일 오전 11시 · 라시따시어터 1층 그랜드볼룸">
   <meta property="og:image" content="https://vonkim.github.io/wedding-invitation/assets/og.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="본 ♥ 민성 결혼식에 초대합니다">
+  <meta name="twitter:title" content="김본 ♥ 권민성 결혼식에 초대합니다">
   <meta name="twitter:description" content="2027.02.28 일요일 오전 11시 · 라시따시어터 1층 그랜드볼룸">
   <meta name="twitter:image" content="https://vonkim.github.io/wedding-invitation/assets/og.jpg?v=3">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -91,6 +91,7 @@
     section { padding-left: 1.1rem; padding-right: 1.1rem; }
     .badge { margin-bottom: .3rem; font-family: var(--sans); font-weight: 500; font-size: clamp(1.45rem, 5.5vw, 1.7rem); letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; line-height: 1.2; color: var(--ink); text-align: center; }
     .sec-title { font-family: var(--sans); font-weight: 500; font-size: .95rem; letter-spacing: .14em; padding-left: .14em; color: var(--body); text-align: center; margin-bottom: 1rem; }
+    .sec-title.big { font-size: clamp(1.25rem, 4.8vw, 1.45rem); font-weight: 600; letter-spacing: .2em; padding-left: .2em; color: var(--ink); margin-bottom: .9rem; }
     .divider { width: 32px; height: 1px; background: var(--accent); margin: 0 auto; opacity: .7; }
 
     /* ───────── hero ───────── */
@@ -101,7 +102,8 @@
     .hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .hero-photo::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); pointer-events: none; }
     .hero-names { font-family: var(--sans); font-weight: 500; font-size: clamp(1.5rem, 5.8vw, 1.8rem); letter-spacing: .32em; color: var(--ink); padding-left: .32em; }
-    .hero-names .amp { font-family: var(--sans); font-style: normal; font-weight: 400; font-size: .9em; letter-spacing: 0; color: var(--muted); margin: 0 .15em; }
+    .hero-names .amp { display: inline-block; vertical-align: -.08em; letter-spacing: 0; margin: 0 .15em; }
+    .hero-names .amp svg { width: 1em; height: 1em; display: block; }
     .hero-date { margin-top: 1.1rem; font-family: var(--sans); font-size: clamp(1.4rem, 5.6vw, 1.7rem); letter-spacing: .12em; font-weight: 500; color: var(--ink); }
     .hero-when { margin-top: .25rem; font-size: .95rem; letter-spacing: .08em; color: var(--ink); font-weight: 500; }
     .hero-place { margin-top: .15rem; font-size: .9rem; letter-spacing: .04em; color: var(--body); font-weight: 500; }
@@ -125,7 +127,7 @@
 
     /* ───────── gallery ───────── */
     .gallery { padding-left: 0; padding-right: 0; padding-top: 1.6rem; padding-bottom: 3rem; background: var(--bg); }
-    .gallery .sec-title { font-family: var(--sans); font-weight: 500; font-size: clamp(1.45rem, 5.5vw, 1.7rem); letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; color: var(--ink); margin-bottom: 1.2rem; }
+    .gallery .sec-title { margin-bottom: 1.2rem; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; padding: 0 .6rem; }
     .cell { aspect-ratio: 3 / 4; border: 0; padding: 0; overflow: hidden; background: var(--paper); cursor: pointer; border-radius: 2px; position: relative; }
     .cell img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform .5s ease; }
@@ -161,6 +163,7 @@
     .route ul { list-style: none; margin: .15rem 0 0; padding: 0; }
     .route li { position: relative; padding-left: 1.1rem; }
     .route li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
+    .route li b { font-weight: 700; color: var(--ink); }
     .route li.time { padding-left: 1.2rem; color: var(--ink); font-weight: 600; }
     .route li.time::before { content: ""; }
     .route li.time svg { position: absolute; left: 0; top: .5rem; width: 14px; height: 14px; }
@@ -176,6 +179,12 @@
     .map-inline { display: block; width: 100%; margin: 1.5rem 0 0; padding: 0; border: 1px solid var(--line-soft); border-radius: 2px; background: #fff; overflow: hidden; cursor: pointer; }
     .map-inline img { display: block; width: 100%; height: auto; }
     .map-inline + .transport-block { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line-soft); }
+    .bus h3 { margin-bottom: .5rem; }
+    .bus-stop + .bus-stop { margin-top: .8rem; }
+    .bus-stop-name { font-weight: 500; color: var(--ink); word-break: keep-all; }
+    .bus-stop ul { list-style: none; margin: .1rem 0 0; padding: 0; }
+    .bus-stop li { display: flex; gap: .5rem; font-weight: 500; color: var(--body); font-size: .86rem; }
+    .bus-type { flex-shrink: 0; width: 4.2em; color: var(--muted); }
     .transport .sub { color: var(--muted); font-size: .82rem; }
 
     /* ───────── account ───────── */
@@ -243,7 +252,7 @@
       <div class="hero-photo">
         <img src="assets/hero.jpg" alt="본과 민성의 웨딩 사진" width="1200" height="1800" decoding="async" fetchpriority="high">
       </div>
-      <p class="hero-names">본 <span class="amp">&amp;</span> 민성</p>
+      <p class="hero-names">본 <span class="amp heart" aria-label="하트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.4 4.4 0 0 1 0-6.3 4.5 4.5 0 0 1 6.4 0L12 7.7l1-1a4.5 4.5 0 0 1 6.4 0 4.4 4.4 0 0 1 0 6.3Z" fill="none" stroke="#2b2a28" stroke-width="1.4" stroke-linejoin="round"/></svg></span> 민성</p>
       <p class="hero-date">2027.02.28</p>
       <p class="hero-when">일요일 · 오전 11시</p>
       <p class="hero-place">라시따시어터 1층 그랜드볼룸 단독홀</p>
@@ -266,15 +275,15 @@
       <div class="family-rule rv" aria-hidden="true"></div>
       <div class="family rv">
         <p class="family-parents">김태명 김민영<span>의 아들</span></p>
-        <p class="family-name">본</p>
+        <p class="family-name">김본</p>
         <p class="family-parents">권용웅 손경희<span>의 딸</span></p>
-        <p class="family-name">민성</p>
+        <p class="family-name">권민성</p>
       </div>
     </section>
 
     <!-- GALLERY -->
     <section class="gallery" id="gallery" aria-label="웨딩 갤러리">
-      <h2 class="sec-title rv">Wedding Photos</h2>
+      <h2 class="sec-title big rv">웨딩 사진</h2>
       <div class="grid" id="grid" aria-label="웨딩 갤러리">
         <button class="cell" type="button" aria-label="웨딩 사진 1"><img src="assets/gallery-01.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></button>
         <button class="cell" type="button" aria-label="웨딩 사진 2"><img src="assets/gallery-02.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></button>
@@ -298,8 +307,7 @@
 
     <!-- LOCATION -->
     <section class="location" id="location">
-      <p class="badge rv">LOCATION</p>
-      <h2 class="sec-title rv">오시는 길</h2>
+      <h2 class="sec-title big rv">오시는 길</h2>
       <div class="divider rv"></div>
       <p class="venue rv">라시따시어터<small>1층 그랜드볼룸 단독홀</small></p>
       <div class="venue-details rv">
@@ -343,8 +351,28 @@
           <div class="route">
             <p class="route-title"><span class="line-dot" aria-hidden="true"></span><span class="line-tag">신분당선</span>양재시민의숲역</p>
             <ul>
-              <li>5번 출구 앞 셔틀버스 운행</li>
+              <li><b>5번 출구 앞 셔틀버스 운행</b></li>
               <li class="time"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 1.8a8.2 8.2 0 1 1 0 16.4 8.2 8.2 0 0 1 0-16.4Zm.7 3.4h-1.6v5.15l3.9 2.3.8-1.36-3.1-1.84V7.2Z"/></svg>예식 1시간 전 · 후 약 10분 간격</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="transport-block bus">
+          <h3>[버스]</h3>
+          <div class="bus-stop">
+            <p class="bus-stop-name">하이브랜드 정류장 하차 [22384] → 라시따 A게이트</p>
+            <ul>
+              <li><span class="bus-type">마을버스</span>서초08, 서초20</li>
+            </ul>
+          </div>
+          <div class="bus-stop">
+            <p class="bus-stop-name">양곡도매시장 정류장 하차 [22299] → 라시따 A게이트</p>
+            <ul>
+              <li><span class="bus-type">간선버스</span>441</li>
+              <li><span class="bus-type">지선버스</span>8442</li>
+              <li><span class="bus-type">광역버스</span>9100, 9200, 9201, 9300</li>
+              <li><span class="bus-type">일반버스</span>6, 11-3</li>
+              <li><span class="bus-type">직행버스</span>1006, 3000, 3003, 3030, 3100, 3101, 6501, G9633</li>
             </ul>
           </div>
         </div>
@@ -353,8 +381,7 @@
 
     <!-- ACCOUNT -->
     <section class="account" id="account">
-      <p class="badge rv">WEDDING GIFT</p>
-      <h2 class="sec-title rv">마음 전하실 곳</h2>
+      <h2 class="sec-title big rv">마음 전하실 곳</h2>
       <p class="account-msg rv">저희의 새로운 시작을 축복해 주시는<br>따뜻한 마음, 감사히 간직하겠습니다.</p>
       <div class="account-list rv" id="account-list"></div>
     </section>
