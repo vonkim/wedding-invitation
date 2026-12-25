@@ -35,6 +35,7 @@
   <meta name="twitter:image" content="https://vonkim.github.io/wedding-invitation/assets/og.jpg?v=3">
   <link rel="preload" href="assets/fonts/BookkMyungjo-Lt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/BookkMyungjo-Bd.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <style>
     /* 부크크 명조 (Bookk Myungjo) — SIL Open Font License, 자체 호스팅 */
     @font-face { font-family: "BookkMyungjo"; font-weight: 400; font-display: swap; src: url("assets/fonts/BookkMyungjo-Lt.woff2") format("woff2"); }
@@ -114,7 +115,7 @@
     .cell.full { grid-column: 1 / -1; aspect-ratio: 1800 / 938; }
 
     /* ───────── wedding day (calendar + countdown) ───────── */
-    .wday { padding-top: 3.4rem; padding-bottom: 3.6rem; text-align: center; background: var(--paper); border-top: 1px solid var(--line-soft); }
+    .wday { padding-top: 3.4rem; padding-bottom: 3.6rem; text-align: center; background: var(--bg); }
     .wday .sec-title { margin-bottom: 1.1rem; }
     .wday-date { font-size: clamp(.98rem, 3.8vw, 1.06rem); color: var(--body); letter-spacing: .02em; }
     .wday-month { margin-top: 1.4rem; line-height: 1; }
@@ -122,11 +123,11 @@
     .wday-month .en-m { display: block; margin-top: .35rem; font-size: .78rem; letter-spacing: .1em; color: var(--muted); }
     .cal { width: min(100%, 340px); margin: 1.6rem auto 0; }
     .cal-head, .cal-body { display: grid; grid-template-columns: repeat(7, 1fr); }
-    .cal-head span { font-size: .82rem; color: var(--muted); padding-bottom: .55rem; letter-spacing: .04em; }
-    .cal-body span { position: relative; display: grid; place-items: center; height: 2.35rem; font-size: .98rem; color: var(--ink); }
+    .cal-head span { font-size: .74rem; color: var(--muted); padding-bottom: .5rem; letter-spacing: .04em; }
+    .cal-body span { position: relative; display: grid; place-items: center; height: 2.3rem; font-size: .84rem; color: var(--ink); }
     .cal .sun { color: var(--pink); }
     .cal-body .dday { color: var(--ink); }
-    .cal-body .dday svg { position: absolute; left: 50%; top: 50%; width: 2.5rem; height: 2.5rem; transform: translate(-50%, -52%); pointer-events: none; }
+    .cal-body .dday svg { position: absolute; left: 50%; top: 50%; width: 2.35rem; height: 2.35rem; transform: translate(-50%, -54%); pointer-events: none; }
     .cd-rule { width: 100%; max-width: 440px; height: 1px; background: var(--line-soft); margin: 2.2rem auto 1.5rem; }
     .countdown { display: flex; align-items: flex-end; justify-content: center; gap: .55rem; }
     .cd-group { display: grid; justify-items: center; gap: .55rem; }
@@ -176,15 +177,37 @@
     .bus-stop li { display: flex; gap: .5rem; color: var(--body); font-size: .88rem; }
     .bus-type { flex-shrink: 0; width: 4.2em; color: var(--muted); }
 
-    /* map (구글 지도 임베드 — 확대·축소·이동 가능) */
-    .map-box { position: relative; width: 100%; aspect-ratio: 1600 / 1325; margin: 1.6rem 0 0; border: 1px solid var(--line-soft); border-radius: 2px; background: #eef0ee; overflow: hidden; }
-    .map-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-    .map-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
-    .map-links a { display: inline-flex; align-items: center; gap: .35rem; padding: .42rem .9rem; border: 1px solid rgba(43,42,40,.22); border-radius: 999px; background: #fff; color: var(--ink); font-size: .8rem; text-decoration: none; letter-spacing: .02em; }
-    .map-links a::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: #fae100; }
-    .map-links a.naver::before { background: #03c75a; }
-    .map-links a.google::before { background: #4285f4; }
-    .map-links + .transport-block { margin-top: 1.7rem; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); }
+    /* map (Leaflet + OpenStreetMap — 확대·축소·이동 가능, 안내 팝업 없음) */
+    .map-box { position: relative; width: 100%; aspect-ratio: 1600 / 1325; margin: 1.6rem 0 0; border: 1px solid var(--line-soft); border-radius: 2px; background: #eef0ee; overflow: hidden; z-index: 0; }
+    .map-box .leaflet-container { font-family: var(--serif); }
+    .map-box .leaflet-control-attribution { font-size: 9px; background: rgba(255,255,255,.7); color: #888; }
+    .map-box .leaflet-control-attribution a { color: #888; }
+    .map-box .leaflet-bar { border: 1px solid rgba(43,42,40,.18); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .map-box .leaflet-bar a { color: var(--ink); font-family: Arial, sans-serif; }
+    .venue-pin { position: relative; width: 28px; height: 40px; }
+    .venue-pin svg { position: absolute; left: 0; top: 0; width: 28px; height: 40px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+    .venue-pin .pin-label { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); padding: .1rem .5rem; border: 1px solid rgba(43,42,40,.2); border-radius: 999px; background: rgba(255,255,255,.96); font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .map-box + .transport-block { margin-top: 1.7rem; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); }
+
+    /* ───────── rsvp (참석의사) ───────── */
+    .rsvp { padding-top: 3rem; padding-bottom: 2.4rem; text-align: center; background: var(--bg); }
+    .rsvp .sec-title { margin-bottom: 1.4rem; }
+    .rsvp-choice { display: flex; justify-content: center; gap: .5rem; max-width: 360px; margin: 0 auto; }
+    .rsvp-btn { flex: 1; min-height: 2.9rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--ink); font-size: .92rem; letter-spacing: .04em; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+    .rsvp-btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .rsvp-form { max-width: 360px; margin: 0 auto; overflow: hidden; max-height: 0; opacity: 0; transition: max-height .5s ease, opacity .4s ease, margin .4s ease; }
+    .rsvp-form.open { max-height: 24rem; opacity: 1; margin-top: 1rem; }
+    .rsvp-side { display: flex; gap: .4rem; margin-bottom: .5rem; }
+    .rsvp-side button { flex: 1; min-height: 2.3rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--body); font-size: .82rem; cursor: pointer; }
+    .rsvp-side button.on { border-color: var(--ink); color: var(--ink); background: var(--paper); }
+    .rsvp-form input { display: block; width: 100%; min-height: 2.75rem; margin-top: .45rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; font: inherit; font-size: .95rem; color: var(--ink); letter-spacing: .02em; outline: none; -webkit-appearance: none; }
+    .rsvp-form input::placeholder { color: #b5b0a9; }
+    .rsvp-form input:focus { border-color: var(--ink); }
+    .rsvp-submit { display: block; width: 100%; min-height: 2.75rem; margin-top: .6rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff; font-size: .92rem; letter-spacing: .06em; cursor: pointer; }
+    .rsvp-submit:disabled { opacity: .5; cursor: default; }
+    .rsvp-note { min-height: 1.2rem; margin-top: .5rem; font-size: .8rem; color: var(--pink); }
+    .rsvp-note:empty { display: none; }
+    .photo-note { margin: 2.4rem auto 0; max-width: 26rem; font-size: clamp(.92rem, 3.6vw, 1rem); line-height: 2; color: var(--ink); }
 
     /* ───────── account ───────── */
     .account { padding-top: 3.4rem; padding-bottom: 3.2rem; text-align: center; background: var(--bg); }
@@ -204,6 +227,8 @@
     .closing-frame { position: relative; display: block; width: min(56%, 250px); margin: 0 auto; }
     .closing img { display: block; width: 100%; height: auto; }
     .footer { padding: 1.4rem 1.4rem calc(4rem + env(safe-area-inset-bottom)); text-align: center; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.8; }
+    .footer.footer-sign { padding-bottom: .2rem; }
+    .footer.footer-actions-wrap { padding-top: .2rem; }
     .footer .en-names { font-size: 1rem; letter-spacing: .06em; }
     .footer .date { letter-spacing: .14em; font-size: .95rem; color: var(--body); }
     .footer-actions { display: flex; flex-direction: column; align-items: center; gap: .55rem; margin-top: 1.2rem; }
@@ -319,7 +344,6 @@
     <!-- LOCATION -->
     <section class="location" id="location">
       <h2 class="sec-title rv">오시는 길</h2>
-      <div class="divider rv"></div>
       <p class="venue rv">라시따시어터<small>1층 그랜드볼룸 단독홀</small></p>
       <div class="venue-details rv">
         <div class="venue-row">
@@ -334,16 +358,7 @@
         </div>
       </div>
       <div class="transport">
-        <div class="map-box rv" id="map-box">
-          <iframe
-            src="https://maps.google.com/maps?q=%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0+%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%84%9C%EC%B4%88%EA%B5%AC+%EB%A7%A4%ED%97%8C%EB%A1%9C+16&amp;ll=37.4635,127.0369&amp;z=17&amp;hl=ko&amp;output=embed"
-            title="라시따시어터 위치 지도" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-        <div class="map-links rv">
-          <a class="kakao" href="https://map.kakao.com/link/map/%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0,37.4635,127.0369" target="_blank" rel="noopener noreferrer">카카오맵</a>
-          <a class="naver" href="https://map.naver.com/p/search/%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0" target="_blank" rel="noopener noreferrer">네이버지도</a>
-          <a class="google" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0+%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%84%9C%EC%B4%88%EA%B5%AC+%EB%A7%A4%ED%97%8C%EB%A1%9C+16" target="_blank" rel="noopener noreferrer">구글지도</a>
-        </div>
+        <div class="map-box rv" id="map" aria-label="라시따시어터 위치 지도"></div>
 
         <div class="transport-block rv">
           <h3>[네비게이션]</h3>
@@ -410,9 +425,32 @@
         <img src="assets/closing.jpg" alt="본과 민성" width="900" height="1350" loading="lazy" decoding="async">
       </span>
     </figure>
-    <footer class="footer rv">
+    <footer class="footer footer-sign rv">
       <p class="en-names">With love, Von &amp; Minseong</p>
       <p class="date">2027.02.28</p>
+    </footer>
+
+    <!-- RSVP -->
+    <section class="rsvp" id="rsvp">
+      <h2 class="sec-title rv">참석의사 표시하기</h2>
+      <div class="rsvp-choice rv">
+        <button class="rsvp-btn" type="button" data-attend="yes">참석</button>
+        <button class="rsvp-btn" type="button" data-attend="no">불참석</button>
+      </div>
+      <form class="rsvp-form" id="rsvp-form" novalidate>
+        <div class="rsvp-side" role="group" aria-label="하객 구분">
+          <button type="button" data-side="신랑측">신랑측</button>
+          <button type="button" data-side="신부측">신부측</button>
+        </div>
+        <input name="name" type="text" placeholder="성함" maxlength="20" autocomplete="name" aria-label="성함">
+        <input name="phone" type="tel" inputmode="numeric" placeholder="연락처" maxlength="13" autocomplete="tel" aria-label="연락처">
+        <button class="rsvp-submit" type="submit">전달하기</button>
+        <p class="rsvp-note" id="rsvp-note" aria-live="polite"></p>
+      </form>
+      <p class="photo-note rv">예식장에 포토부스가 준비되어 있어요.<br>즐거운 순간, 사진으로 남기고 가세요 :)</p>
+    </section>
+
+    <footer class="footer footer-actions-wrap rv">
       <div class="footer-actions">
         <button class="footer-btn" id="share-btn" type="button">청첩장 공유하기<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a4 4 0 0 1 0-5.66l2.12-2.12a4 4 0 0 1 5.66 5.66l-1.06 1.06-1.42-1.41 1.06-1.06a2 2 0 1 0-2.83-2.83l-2.12 2.12a2 2 0 0 0 0 2.83zm2.8-2.8a4 4 0 0 1 0 5.66l-2.12 2.12a4 4 0 1 1-5.66-5.66l1.06-1.06 1.42 1.41-1.06 1.06a2 2 0 1 0 2.83 2.83l2.12-2.12a2 2 0 0 0 0-2.83z"/></svg></button>
         <button class="footer-btn" id="top-btn" type="button">맨위로 가기<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button>
@@ -431,6 +469,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="firebase-config.js"></script>
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script>
   (function () {
     const $ = (s, r) => (r || document).querySelector(s);
@@ -528,6 +568,89 @@
         if (last.msg !== text) { last.msg = text; msg.innerHTML = text; }
       }
       tick(); setInterval(tick, 1000);
+    })();
+
+    /* map — Leaflet + OpenStreetMap (키 불필요) */
+    (function initMap() {
+      const el = $('#map'); if (!el || !window.L) return;
+      const VENUE = { name: '라시따시어터', lat: 37.4635, lng: 127.0369 };
+      const KAKAO_URL = 'https://map.kakao.com/link/map/' + encodeURIComponent(VENUE.name) + ',' + VENUE.lat + ',' + VENUE.lng;
+      const map = L.map(el, { center: [VENUE.lat, VENUE.lng], zoom: 17, minZoom: 13, maxZoom: 19, scrollWheelZoom: false, attributionControl: true, zoomControl: true });
+      map.attributionControl.setPrefix(false);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+      const icon = L.divIcon({ className: '', iconSize: [28, 40], iconAnchor: [14, 40], html:
+        '<div class="venue-pin"><span class="pin-label">' + VENUE.name + '</span>' +
+        '<svg viewBox="0 0 28 40" aria-hidden="true"><path d="M14 1C7 1 1.5 6.5 1.5 13.5 1.5 23 14 39 14 39s12.5-16 12.5-25.5C26.5 6.5 21 1 14 1z" fill="#2b2a28"/><circle cx="14" cy="13.5" r="5" fill="#fff"/></svg></div>' });
+      L.marker([VENUE.lat, VENUE.lng], { icon, keyboard: false, title: VENUE.name }).addTo(map)
+        .on('click', () => window.open(KAKAO_URL, '_blank', 'noopener'));
+      // 스크롤로 지도 위를 지나갈 때 휠은 페이지 스크롤, 지도를 클릭하면 휠 확대 허용
+      map.on('click', () => map.scrollWheelZoom.enable());
+      map.on('mouseout', () => map.scrollWheelZoom.disable());
+      setTimeout(() => map.invalidateSize(), 300);
+    })();
+
+    /* rsvp — Firebase Firestore (firebase-config.js 설정 시 저장) */
+    (function rsvp() {
+      const form = $('#rsvp-form'); if (!form) return;
+      const btns = $$('.rsvp-btn'); const sides = $$('.rsvp-side button');
+      const nameI = form.elements.name, phoneI = form.elements.phone, submitB = $('.rsvp-submit', form), note = $('#rsvp-note');
+      const KEY = 'rsvp-v1';
+      let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+      let attending = null, side = '';
+      if (saved) { attending = saved.attending; side = saved.side || ''; nameI.value = saved.name || ''; phoneI.value = saved.phone || ''; paint(); }
+
+      function paint() {
+        btns.forEach(b => b.classList.toggle('on', attending !== null && (b.dataset.attend === 'yes') === attending));
+        sides.forEach(b => b.classList.toggle('on', b.dataset.side === side));
+      }
+      btns.forEach(b => b.addEventListener('click', () => {
+        attending = b.dataset.attend === 'yes'; paint(); note.textContent = '';
+        form.classList.add('open'); setTimeout(() => nameI.focus({ preventScroll: true }), 350);
+      }));
+      sides.forEach(b => b.addEventListener('click', () => { side = (side === b.dataset.side) ? '' : b.dataset.side; paint(); }));
+      phoneI.addEventListener('input', () => {
+        const d = phoneI.value.replace(/\D/g, '').slice(0, 11);
+        phoneI.value = d.length > 7 ? d.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3') : d.length > 3 ? d.replace(/(\d{3})(\d+)/, '$1-$2') : d;
+      });
+
+      function configured() {
+        const c = window.FIREBASE_CONFIG;
+        return !!(c && c.apiKey && c.projectId && !/여기에|YOUR_|붙여넣기/.test(c.apiKey + c.projectId));
+      }
+      let dbP = null;
+      function getDb() {
+        if (dbP) return dbP;
+        dbP = Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js')
+        ]).then(([appM, fs]) => {
+          const app = appM.getApps().length ? appM.getApps()[0] : appM.initializeApp(window.FIREBASE_CONFIG);
+          return { db: fs.getFirestore(app), fs };
+        });
+        return dbP;
+      }
+      function uuid() { return (crypto.randomUUID ? crypto.randomUUID() : 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); }
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault(); note.textContent = '';
+        const name = nameI.value.trim(), phone = phoneI.value.trim();
+        if (attending === null) { note.textContent = '참석 또는 불참석을 먼저 선택해 주세요.'; return; }
+        if (!name) { note.textContent = '성함을 입력해 주세요.'; nameI.focus(); return; }
+        if (attending && phone.replace(/\D/g, '').length < 10) { note.textContent = '연락처를 확인해 주세요.'; phoneI.focus(); return; }
+        if (!configured()) { note.textContent = '참석 의사 전달 기능을 준비 중입니다. 조금만 기다려 주세요.'; return; }
+        submitB.disabled = true;
+        try {
+          const { db, fs } = await getDb();
+          const id = (saved && saved.id) || uuid();
+          const data = { name, phone, attending, side, updatedAt: fs.serverTimestamp() };
+          if (!(saved && saved.id)) data.createdAt = fs.serverTimestamp();
+          await fs.setDoc(fs.doc(db, 'rsvps', id), data, { merge: true });
+          saved = { id, name, phone, attending, side }; localStorage.setItem(KEY, JSON.stringify(saved));
+          form.classList.remove('open'); paint();
+        } catch (err) {
+          note.textContent = '전달에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+        } finally { submitB.disabled = false; }
+      });
     })();
 
     /* reveal on scroll — 내릴 때도, 다시 올릴 때도 자연스럽게 */
