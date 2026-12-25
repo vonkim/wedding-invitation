@@ -33,9 +33,13 @@
   <meta name="twitter:title" content="김본 ♥ 권민성 결혼식에 초대합니다">
   <meta name="twitter:description" content="2027.02.28 일요일 오전 11시 · 라시따시어터 1층 그랜드볼룸">
   <meta name="twitter:image" content="https://vonkim.github.io/wedding-invitation/assets/og.jpg?v=3">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/BookkMyungjo-Lt.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/BookkMyungjo-Bd.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* 부크크 명조 (Bookk Myungjo) — SIL Open Font License, 자체 호스팅 */
+    @font-face { font-family: "BookkMyungjo"; font-weight: 400; font-display: swap; src: url("assets/fonts/BookkMyungjo-Lt.woff2") format("woff2"); }
+    @font-face { font-family: "BookkMyungjo"; font-weight: 700; font-display: swap; src: url("assets/fonts/BookkMyungjo-Bd.woff2") format("woff2"); }
+
     :root {
       --bg: #ffffff;
       --paper: #fbfaf8;
@@ -46,88 +50,59 @@
       --line-soft: #efece7;
       --accent: #b9a77f;        /* soft champagne gold */
       --accent-soft: #f3eee4;
+      --pink: #d98b96;          /* 일요일 · 하트 */
       --red-line: #d4003b;      /* 신분당선 */
-      --sans: "SUIT Variable", "Apple SD Gothic Neo", -apple-system, "Noto Sans KR", sans-serif;
-      --serif: "SUIT Variable", "Apple SD Gothic Neo", -apple-system, "Noto Sans KR", sans-serif;
-      --serif-kr: "SUIT Variable", "Apple SD Gothic Neo", -apple-system, "Noto Sans KR", sans-serif;
-      --script: "SUIT Variable", "Apple SD Gothic Neo", -apple-system, "Noto Sans KR", sans-serif;
-      --slide: min(76vw, 360px);
+      --serif: "BookkMyungjo", "Nanum Myeongjo", "Noto Serif KR", "Apple SD Gothic Neo", "Apple Myungjo", serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
     body {
-      font-family: var(--sans);
+      font-family: var(--serif);
       background: #f4f2ee;
       color: var(--ink);
       overflow-x: hidden;
-      line-height: 1.6;
-      font-weight: 500;
+      line-height: 1.7;
+      font-weight: 400;
+      word-break: keep-all;
     }
     body.modal-open { overflow: hidden; }
     button { font: inherit; color: inherit; }
     img { max-width: 100%; }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-
-    /* ───────── header / nav ───────── */
-    .hdr { position: fixed; top: 0; right: 0; z-index: 200; padding: max(0.6rem, env(safe-area-inset-top)) 1.1rem 0 0; }
-    .menu-btn {
-      width: 2.35rem; height: 2.35rem; border: 0; border-radius: 50%;
-      background: rgba(255,255,255,0.78); backdrop-filter: blur(6px);
-      display: grid; place-items: center; gap: 0; cursor: pointer;
-      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
-    }
-    .menu-btn span { display: block; width: 15px; height: 1px; background: var(--ink); margin: 2px 0; }
-    .nav {
-      position: fixed; inset: 0; z-index: 300; background: rgba(255,255,255,0.96);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem;
-      opacity: 0; pointer-events: none; transition: opacity .35s ease;
-    }
-    .nav.open { opacity: 1; pointer-events: auto; }
-    .nav a { color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: 1.3rem; letter-spacing: .22em; font-weight: 500; text-transform: uppercase; }
-    .nav-close { position: absolute; top: max(0.7rem, env(safe-area-inset-top)); right: 1.1rem; width: 2.4rem; height: 2.4rem; border: 0; background: transparent; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--ink); }
+    b, strong { font-weight: 700; }
 
     /* ───────── layout ───────── */
     .main { max-width: 600px; margin: 0 auto; background: var(--bg); box-shadow: 0 0 40px rgba(0,0,0,0.04); }
     section { padding-left: 1.1rem; padding-right: 1.1rem; }
-    .badge { margin-bottom: .3rem; font-family: var(--sans); font-weight: 500; font-size: clamp(1.45rem, 5.5vw, 1.7rem); letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; line-height: 1.2; color: var(--ink); text-align: center; }
-    .sec-title { font-family: var(--sans); font-weight: 500; font-size: .95rem; letter-spacing: .14em; padding-left: .14em; color: var(--body); text-align: center; margin-bottom: 1rem; }
-    .sec-title.big { font-size: clamp(1.25rem, 4.8vw, 1.45rem); font-weight: 600; letter-spacing: .2em; padding-left: .2em; color: var(--ink); margin-bottom: .9rem; }
+    .sec-title { font-family: var(--serif); font-weight: 700; font-size: clamp(1.25rem, 4.8vw, 1.45rem); letter-spacing: .08em; padding-left: .08em; color: var(--ink); text-align: center; margin-bottom: 1rem; }
+    .sec-title.en { font-weight: 400; letter-spacing: .18em; padding-left: .18em; font-size: clamp(1.45rem, 5.6vw, 1.7rem); }
     .divider { width: 32px; height: 1px; background: var(--accent); margin: 0 auto; opacity: .7; }
 
     /* ───────── hero ───────── */
-    .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 3rem; padding-bottom: 3rem; text-align: center; background: var(--bg); }
-    .hero-kicker { font-family: var(--sans); font-size: clamp(1.5rem, 6vw, 1.85rem); line-height: 1.1; color: var(--ink); font-weight: 500; letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; }
-    .hero-kicker small { display: block; margin-top: .55rem; font-family: var(--sans); font-weight: 500; font-size: clamp(.7rem, 2.8vw, .8rem); letter-spacing: .42em; text-transform: uppercase; color: var(--muted); padding-left: .42em; }
-    .hero-photo { position: relative; width: 100%; max-width: 520px; margin: 1.6rem auto 1.5rem; overflow: hidden; border-radius: 2px; aspect-ratio: 2 / 3; background: var(--accent-soft); }
-    .hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .hero-photo::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); pointer-events: none; }
-    .hero-names { font-family: var(--sans); font-weight: 500; font-size: clamp(1.5rem, 5.8vw, 1.8rem); letter-spacing: .32em; color: var(--ink); padding-left: .32em; }
-    .hero-names .amp { display: inline-block; vertical-align: -.08em; letter-spacing: 0; margin: 0 .15em; }
-    .hero-names .amp svg { width: 1em; height: 1em; display: block; }
-    .hero-date { margin-top: 1.1rem; font-family: var(--sans); font-size: clamp(1.4rem, 5.6vw, 1.7rem); letter-spacing: .12em; font-weight: 500; color: var(--ink); }
-    .hero-when { margin-top: .25rem; font-size: .95rem; letter-spacing: .08em; color: var(--ink); font-weight: 500; }
-    .hero-place { margin-top: .15rem; font-size: .9rem; letter-spacing: .04em; color: var(--body); font-weight: 500; }
-    .scroll-hint { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); border: 0; background: none; color: var(--muted); cursor: pointer; opacity: .7; animation: bob 2.2s ease-in-out infinite; }
-    .scroll-hint svg { width: 22px; height: 22px; }
-    @keyframes bob { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+    .hero { padding-top: 3.6rem; padding-bottom: 4.4rem; text-align: center; background: var(--bg); }
+    .hero-photo { position: relative; width: min(64%, 300px); aspect-ratio: 10 / 21; margin: 0 auto; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--accent-soft); }
+    .hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+    .hero-names { margin-top: 2.2rem; font-size: clamp(1.3rem, 5.2vw, 1.5rem); font-weight: 700; letter-spacing: .06em; color: var(--ink); line-height: 1.4; }
+    .hero-names .amp { display: inline-block; vertical-align: -.1em; margin: 0 .22em; }
+    .hero-names .amp svg { width: .9em; height: .9em; display: block; }
+    .hero-when { margin-top: 1.15rem; font-size: clamp(.98rem, 3.8vw, 1.06rem); letter-spacing: .02em; color: var(--body); }
+    .hero-place { margin-top: .6rem; font-size: clamp(.98rem, 3.8vw, 1.06rem); letter-spacing: .02em; color: var(--body); }
 
     /* ───────── message ───────── */
-    .message { padding-top: 3.2rem; padding-bottom: 2.2rem; text-align: center; background: var(--bg); }
-    .star { display: block; color: var(--accent); font-size: .9rem; margin-bottom: 1.1rem; }
-    .message p { max-width: 26rem; margin: 0 auto; font-family: var(--sans); font-weight: 500; font-size: clamp(.98rem, 3.7vw, 1.06rem); line-height: 2.05; color: var(--ink); word-break: keep-all; }
-    .message p + p { margin-top: 1.4rem; }
+    .message { padding-top: 4.4rem; padding-bottom: 2.6rem; text-align: center; background: var(--bg); }
+    .message p { max-width: 26rem; margin: 0 auto; font-size: clamp(.95rem, 3.7vw, 1.02rem); line-height: 2.15; color: var(--ink); }
+    .message p + p { margin-top: 1.5rem; }
 
     /* ───────── family ───────── */
-    .people { display: grid; justify-items: center; padding-top: 1.4rem; padding-bottom: 3.4rem; background: var(--bg); }
-    .family { display: grid; grid-template-columns: auto auto; column-gap: 1.1rem; row-gap: 1rem; align-items: center; color: var(--ink); letter-spacing: .06em; }
-    .family-parents { font-size: 1.02rem; font-weight: 500; text-align: left; white-space: nowrap; }
-    .family-parents span { color: var(--muted); font-size: .9em; }
-    .family-name { font-size: 1.35rem; font-weight: 600; letter-spacing: .18em; padding-left: .18em; text-align: center; }
-    .family-rule { width: 32px; height: 1px; background: var(--accent); opacity: .7; margin: .2rem 0 .6rem; }
+    .people { display: grid; justify-items: center; padding-top: 1.6rem; padding-bottom: 4rem; background: var(--bg); }
+    .family { display: grid; grid-template-columns: auto auto; column-gap: 1.1rem; row-gap: 1.05rem; align-items: center; color: var(--ink); letter-spacing: .04em; }
+    .family-parents { font-size: 1rem; text-align: left; white-space: nowrap; }
+    .family-parents span { color: var(--muted); font-size: .9em; margin-left: .15em; }
+    .family-name { font-size: 1.25rem; font-weight: 700; letter-spacing: .14em; padding-left: .14em; text-align: center; }
+    .family-rule { width: 32px; height: 1px; background: var(--accent); opacity: .7; margin: .2rem 0 .8rem; }
 
     /* ───────── gallery ───────── */
-    .gallery { padding-left: 0; padding-right: 0; padding-top: 1.6rem; padding-bottom: 3rem; background: var(--bg); }
-    .gallery .gal-title { font-family: var(--sans); font-weight: 500; font-size: clamp(1.45rem, 5.5vw, 1.7rem); letter-spacing: .24em; padding-left: .24em; text-transform: uppercase; color: var(--ink); margin-bottom: 1.2rem; }
+    .gallery { padding-left: 0; padding-right: 0; padding-top: 1.6rem; padding-bottom: 3.4rem; background: var(--bg); }
+    .gallery .gal-title { margin-bottom: 1.4rem; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; padding: 0 .6rem; }
     .cell { aspect-ratio: 3 / 4; border: 0; padding: 0; overflow: hidden; background: var(--paper); cursor: pointer; border-radius: 2px; position: relative; }
     .cell img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform .5s ease; }
@@ -137,37 +112,55 @@
     .cell.r3-wide { grid-column: 2 / 4; grid-row: 3; }
     .cell.r3-tall { grid-column: 1; grid-row: 3; }
     .cell.full { grid-column: 1 / -1; aspect-ratio: 1800 / 938; }
-    .cell.placeholder { border: 1px dashed var(--line); display: grid; place-items: center; color: var(--muted); font-size: .66rem; letter-spacing: .06em; cursor: default; line-height: 1.7; text-align: center; }
-    .cell.placeholder b { display: block; font-weight: 400; font-family: var(--serif); font-size: 1rem; color: var(--accent); }
+
+    /* ───────── wedding day (calendar + countdown) ───────── */
+    .wday { padding-top: 3.4rem; padding-bottom: 3.6rem; text-align: center; background: var(--paper); border-top: 1px solid var(--line-soft); }
+    .wday .sec-title { margin-bottom: 1.1rem; }
+    .wday-date { font-size: clamp(.98rem, 3.8vw, 1.06rem); color: var(--body); letter-spacing: .02em; }
+    .wday-month { margin-top: 1.4rem; line-height: 1; }
+    .wday-month .num { display: block; font-size: 2.6rem; font-weight: 400; color: var(--ink); letter-spacing: 0; }
+    .wday-month .en-m { display: block; margin-top: .35rem; font-size: .78rem; letter-spacing: .1em; color: var(--muted); }
+    .cal { width: min(100%, 340px); margin: 1.6rem auto 0; }
+    .cal-head, .cal-body { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .cal-head span { font-size: .82rem; color: var(--muted); padding-bottom: .55rem; letter-spacing: .04em; }
+    .cal-body span { position: relative; display: grid; place-items: center; height: 2.35rem; font-size: .98rem; color: var(--ink); }
+    .cal .sun { color: var(--pink); }
+    .cal-body .dday { color: var(--ink); }
+    .cal-body .dday svg { position: absolute; left: 50%; top: 50%; width: 2.5rem; height: 2.5rem; transform: translate(-50%, -52%); pointer-events: none; }
+    .cd-rule { width: 100%; max-width: 440px; height: 1px; background: var(--line-soft); margin: 2.2rem auto 1.5rem; }
+    .countdown { display: flex; align-items: flex-end; justify-content: center; gap: .55rem; }
+    .cd-group { display: grid; justify-items: center; gap: .55rem; }
+    .cd-label { font-size: .78rem; letter-spacing: .06em; color: var(--muted); }
+    .cd-digits { display: flex; gap: .25rem; }
+    .cd-digits b { display: grid; place-items: center; width: 1.65rem; height: 2.45rem; border: 1px solid var(--line); border-radius: 3px; background: #fff; font-size: 1.05rem; font-weight: 400; color: var(--ink); }
+    .cd-colon { padding-bottom: .55rem; font-size: 1rem; color: var(--muted); }
+    .cd-msg { margin-top: 1.5rem; font-size: clamp(.98rem, 3.8vw, 1.06rem); color: var(--ink); }
+    .cd-msg b { font-weight: 700; }
 
     /* ───────── location ───────── */
-    .location { padding-top: 3rem; padding-bottom: 2.8rem; background: var(--paper); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); text-align: center; }
-    .venue { margin-top: 1.2rem; font-size: 1.1rem; font-weight: 600; color: var(--ink); letter-spacing: .02em; }
-    .venue small { display: block; font-weight: 500; font-size: .9rem; color: var(--body); margin-top: .1rem; }
-    .venue-details { display: grid; gap: .3rem; justify-items: center; margin: .7rem 0 0; font-size: .9rem; color: var(--ink); font-weight: 500; }
+    .location { padding-top: 3.4rem; padding-bottom: 3rem; background: var(--bg); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); text-align: center; }
+    .venue { margin-top: 1.3rem; font-size: 1.12rem; font-weight: 700; color: var(--ink); letter-spacing: .04em; }
+    .venue small { display: block; font-weight: 400; font-size: .92rem; color: var(--body); margin-top: .15rem; letter-spacing: .02em; }
+    .venue-details { display: grid; gap: .3rem; justify-items: center; margin: .8rem 0 0; font-size: .92rem; color: var(--ink); }
     .venue-row { display: inline-flex; align-items: center; gap: .4rem; }
     .icon-btn { border: 0; background: none; padding: .15rem; color: var(--muted); cursor: pointer; display: inline-flex; }
     .venue-row a { color: inherit; text-decoration: none; }
-    .pill { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .55rem 1.05rem; border: 1px solid rgba(43,42,40,.22); border-radius: 999px; background: #fff; color: var(--ink); font-size: .8rem; letter-spacing: .02em; cursor: pointer; text-decoration: none; }
-    .pill svg { opacity: .75; }
-    .transport { max-width: 440px; margin: 0 auto; text-align: left; font-size: .9rem; line-height: 1.8; color: var(--ink); font-weight: 500; }
-    .transport-block + .transport-block { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line-soft); }
-    .transport h3 { font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); margin-bottom: .35rem; }
-    .transport h3 .en { font-family: var(--sans); font-weight: 400; font-size: .72rem; letter-spacing: .2em; color: var(--accent); margin-left: .45rem; }
-    .nav-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin-top: .75rem; }
-    .nav-apps a { display: flex; align-items: center; justify-content: center; min-height: 2.5rem; border: 1px solid rgba(43,42,40,.22); border-radius: 999px; background: #fff; color: var(--ink); font-size: .82rem; font-weight: 500; text-decoration: none; }
+    .transport { max-width: 440px; margin: 0 auto; text-align: left; font-size: .92rem; line-height: 1.85; color: var(--ink); }
+    .transport-block + .transport-block { margin-top: 1.7rem; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); }
+    .transport h3 { font-size: .98rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); margin-bottom: .4rem; }
+    .nav-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin-top: .8rem; }
+    .nav-apps a { display: flex; align-items: center; justify-content: center; min-height: 2.5rem; border: 1px solid rgba(43,42,40,.22); border-radius: 999px; background: #fff; color: var(--ink); font-size: .85rem; text-decoration: none; letter-spacing: .02em; }
     .route { margin-top: .7rem; }
-    .route-title { display: flex; align-items: center; gap: .45rem; font-weight: 600; color: var(--ink); }
+    .route-title { display: flex; align-items: center; gap: .45rem; font-weight: 700; color: var(--ink); }
     .line-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--red-line); flex-shrink: 0; }
-    .line-tag { display: inline-block; padding: 0 .45rem; border-radius: 999px; background: var(--red-line); color: #fff; font-size: .68rem; font-weight: 500; letter-spacing: .02em; line-height: 1.5; }
+    .line-tag { display: inline-block; padding: 0 .5rem; border-radius: 999px; background: var(--red-line); color: #fff; font-size: .7rem; font-weight: 400; letter-spacing: .02em; line-height: 1.6; }
     .route ul { list-style: none; margin: .15rem 0 0; padding: 0; }
     .route li { position: relative; padding-left: 1.1rem; }
     .route li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
     .route li b { font-weight: 700; color: var(--ink); }
-    .route li.time { padding-left: 1.2rem; color: var(--ink); font-weight: 600; }
+    .route li.time { padding-left: 1.2rem; color: var(--ink); }
     .route li.time::before { content: ""; }
     .route li.time svg { position: absolute; left: 0; top: .5rem; width: 14px; height: 14px; }
-    .transport .note { margin-top: .4rem; font-size: .8rem; color: var(--muted); }
     .parking-free { margin-top: .1rem; }
     .parking-free b { font-weight: 700; color: var(--ink); }
     .parking-lines { list-style: none; margin: .35rem 0 0; padding: 0; display: grid; gap: .2rem; }
@@ -176,39 +169,45 @@
     .parking-lines .lane.blue { background: #3b7ddd; }
     .parking-lines .lane.pink { background: #ef6fae; }
     .parking-lines .arrow { color: var(--muted); margin: 0 .2rem; }
-    .map-inline { display: block; width: 100%; margin: 1.5rem 0 0; padding: 0; border: 1px solid var(--line-soft); border-radius: 2px; background: #fff; overflow: hidden; cursor: pointer; }
-    .map-inline img { display: block; width: 100%; height: auto; }
-    .map-inline + .transport-block { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line-soft); }
     .bus h3 { margin-bottom: .5rem; }
     .bus-stop + .bus-stop { margin-top: .8rem; }
-    .bus-stop-name { font-weight: 500; color: var(--ink); word-break: keep-all; }
+    .bus-stop-name { color: var(--ink); }
     .bus-stop ul { list-style: none; margin: .1rem 0 0; padding: 0; }
-    .bus-stop li { display: flex; gap: .5rem; font-weight: 500; color: var(--body); font-size: .86rem; }
+    .bus-stop li { display: flex; gap: .5rem; color: var(--body); font-size: .88rem; }
     .bus-type { flex-shrink: 0; width: 4.2em; color: var(--muted); }
-    .transport .sub { color: var(--muted); font-size: .82rem; }
+
+    /* map (구글 지도 임베드 — 확대·축소·이동 가능) */
+    .map-box { position: relative; width: 100%; aspect-ratio: 1600 / 1325; margin: 1.6rem 0 0; border: 1px solid var(--line-soft); border-radius: 2px; background: #eef0ee; overflow: hidden; }
+    .map-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+    .map-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+    .map-links a { display: inline-flex; align-items: center; gap: .35rem; padding: .42rem .9rem; border: 1px solid rgba(43,42,40,.22); border-radius: 999px; background: #fff; color: var(--ink); font-size: .8rem; text-decoration: none; letter-spacing: .02em; }
+    .map-links a::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: #fae100; }
+    .map-links a.naver::before { background: #03c75a; }
+    .map-links a.google::before { background: #4285f4; }
+    .map-links + .transport-block { margin-top: 1.7rem; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); }
 
     /* ───────── account ───────── */
-    .account { padding-top: 3rem; padding-bottom: 3rem; text-align: center; background: var(--bg); }
-    .account-msg { max-width: 26rem; margin: 0 auto 1.4rem; font-size: .9rem; line-height: 1.8; color: var(--body); font-weight: 500; word-break: keep-all; }
+    .account { padding-top: 3.4rem; padding-bottom: 3.2rem; text-align: center; background: var(--bg); }
+    .account-msg { max-width: 26rem; margin: 0 auto 1.5rem; font-size: .92rem; line-height: 1.9; color: var(--body); }
     .account-list { display: grid; gap: .38rem; max-width: 440px; margin: 0 auto; }
-    .account-side { margin: .7rem 0 .15rem; font-size: .9rem; font-weight: 600; letter-spacing: .22em; color: var(--ink); padding-left: .22em; }
+    .account-side { margin: .8rem 0 .2rem; font-size: .92rem; font-weight: 700; letter-spacing: .18em; color: var(--ink); padding-left: .18em; }
     .account-side:first-child { margin-top: 0; }
-    .account-card { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; padding: .55rem .8rem; border: 1px solid var(--line-soft); background: var(--paper); text-align: left; cursor: pointer; border-radius: 2px; }
+    .account-card { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; padding: .6rem .85rem; border: 1px solid var(--line-soft); background: var(--paper); text-align: left; cursor: pointer; border-radius: 2px; }
     .account-card:active { background: var(--accent-soft); }
-    .account-card div { display: grid; gap: .08rem; }
-    .account-card div span:first-child { font-size: .8rem; font-weight: 600; color: var(--ink); }
-    .account-card div span:last-child { font-size: .8rem; color: var(--body); font-weight: 500; letter-spacing: .02em; }
-    .account-copy { font-size: .7rem; font-weight: 600; color: var(--accent); flex-shrink: 0; letter-spacing: .08em; }
+    .account-card div { display: grid; gap: .1rem; }
+    .account-card div span:first-child { font-size: .85rem; font-weight: 700; color: var(--ink); }
+    .account-card div span:last-child { font-size: .82rem; color: var(--body); letter-spacing: .02em; }
+    .account-copy { font-size: .72rem; color: var(--accent); flex-shrink: 0; letter-spacing: .08em; }
 
     /* ───────── closing / footer ───────── */
-    .closing { margin: 0; padding: 1.2rem 1.4rem .2rem; text-align: center; background: var(--bg); }
+    .closing { margin: 0; padding: 1.4rem 1.4rem .2rem; text-align: center; background: var(--bg); }
     .closing-frame { position: relative; display: block; width: min(56%, 250px); margin: 0 auto; }
     .closing img { display: block; width: 100%; height: auto; }
-    .footer { padding: 1.2rem 1.4rem calc(4rem + env(safe-area-inset-bottom)); text-align: center; background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 500; font-size: 1rem; line-height: 1.7; }
+    .footer { padding: 1.4rem 1.4rem calc(4rem + env(safe-area-inset-bottom)); text-align: center; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.8; }
     .footer .en-names { font-size: 1rem; letter-spacing: .06em; }
     .footer .date { letter-spacing: .14em; font-size: .95rem; color: var(--body); }
-    .footer-actions { display: flex; flex-direction: column; align-items: center; gap: .55rem; margin-top: 1.1rem; }
-    .footer-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.35rem; padding: .45rem 1.15rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: var(--sans); font-style: normal; font-size: .78rem; cursor: pointer; letter-spacing: .04em; }
+    .footer-actions { display: flex; flex-direction: column; align-items: center; gap: .55rem; margin-top: 1.2rem; }
+    .footer-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.35rem; padding: .45rem 1.15rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: .8rem; cursor: pointer; letter-spacing: .04em; }
     .footer-btn svg { width: .92em; height: .92em; }
 
     /* ───────── modals / toast ───────── */
@@ -216,51 +215,33 @@
     .modal.is-open { opacity: 1; pointer-events: auto; }
     .modal-close { position: absolute; top: max(.8rem, env(safe-area-inset-top)); right: 1rem; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; }
     .modal-img { max-width: min(100%, 600px); max-height: 86svh; width: auto; height: auto; object-fit: contain; border-radius: 2px; background: #fff; }
-    .zoom-wrap { max-width: min(100%, 600px); max-height: 90svh; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; border-radius: 2px; background: #fff; scrollbar-width: none; }
-    .zoom-wrap::-webkit-scrollbar { display: none; }
-    .zoom-wrap .modal-img { max-height: none; width: 100%; height: auto; display: block; cursor: zoom-in; }
-    .zoom-wrap.zoomed .modal-img { width: 200%; max-width: none; cursor: zoom-out; }
     .modal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 1.4rem; cursor: pointer; }
     .modal-nav.prev { left: .6rem; } .modal-nav.next { right: .6rem; }
-    .modal-count { position: absolute; bottom: max(1.2rem, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.8); font-family: var(--sans); letter-spacing: .14em; font-size: .9rem; }
-    .toast { position: fixed; left: 50%; bottom: calc(2.2rem + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); z-index: 500; padding: .6rem 1.1rem; border-radius: 999px; background: rgba(43,42,40,.92); color: #fff; font-size: .8rem; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
+    .modal-count { position: absolute; bottom: max(1.2rem, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.8); letter-spacing: .14em; font-size: .9rem; }
+    .toast { position: fixed; left: 50%; bottom: calc(2.2rem + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); z-index: 500; padding: .6rem 1.1rem; border-radius: 999px; background: rgba(43,42,40,.92); color: #fff; font-size: .82rem; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* ───────── reveal ───────── */
-    .rv { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s cubic-bezier(.22,1,.36,1); }
+    /* ───────── reveal (스크롤 올리고 내릴 때마다 부드럽게) ───────── */
+    .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1s cubic-bezier(.22,1,.36,1); will-change: opacity, transform; }
     .rv.is-in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1 !important; transform: none !important; transition: none !important; } .scroll-hint { animation: none; } }
+    .rv.d1 { transition-delay: .12s; } .rv.d2 { transition-delay: .24s; } .rv.d3 { transition-delay: .36s; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1 !important; transform: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
-  <header class="hdr">
-    <button class="menu-btn" id="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
-  </header>
-  <nav class="nav" id="nav" aria-hidden="true">
-    <button class="nav-close" id="nav-close" aria-label="메뉴 닫기">&times;</button>
-    <a href="#invitation">Invitation</a>
-    <a href="#family">Family</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#location">Location</a>
-    <a href="#account">Account</a>
-  </nav>
-
   <main class="main">
     <!-- HERO -->
     <section class="hero" id="invitation">
-      <h1 class="hero-kicker">Wedding Day<small>Von &amp; Minseong</small></h1>
-      <div class="hero-photo">
+      <div class="hero-photo rv">
         <img src="assets/hero.jpg" alt="본과 민성의 웨딩 사진" width="1200" height="1800" decoding="async" fetchpriority="high">
       </div>
-      <p class="hero-names">본 <span class="amp heart" aria-label="하트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.4 4.4 0 0 1 0-6.3 4.5 4.5 0 0 1 6.4 0L12 7.7l1-1a4.5 4.5 0 0 1 6.4 0 4.4 4.4 0 0 1 0 6.3Z" fill="none" stroke="#2b2a28" stroke-width="1.4" stroke-linejoin="round"/></svg></span> 민성</p>
-      <p class="hero-date">2027.02.28</p>
-      <p class="hero-when">일요일 · 오전 11시</p>
-      <p class="hero-place">라시따시어터 1층 그랜드볼룸 단독홀</p>
+      <p class="hero-names rv d1">김본<span class="amp" aria-label="하트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.4 4.4 0 0 1 0-6.3 4.5 4.5 0 0 1 6.4 0L12 7.7l1-1a4.5 4.5 0 0 1 6.4 0 4.4 4.4 0 0 1 0 6.3Z" fill="none" stroke="#2b2a28" stroke-width="1.3" stroke-linejoin="round"/></svg></span>권민성</p>
+      <p class="hero-when rv d2">2027년 2월 28일 일요일 오전 11시</p>
+      <p class="hero-place rv d3">라시따시어터 1층 그랜드볼룸 단독홀</p>
     </section>
 
     <!-- MESSAGE -->
     <section class="message">
-      <span class="star rv" aria-hidden="true">✦</span>
       <p class="rv">좋은 날엔 가장 먼저 기쁨을 나누고<br>
       지친 날엔 말없이 곁을 지키며<br>
       어느새 서로가 서로의 일상이 되었습니다.</p>
@@ -274,17 +255,17 @@
     <section class="people" id="family">
       <div class="family-rule rv" aria-hidden="true"></div>
       <div class="family rv">
-        <p class="family-parents">김태명 김민영<span>의 아들</span></p>
+        <p class="family-parents">김태명 · 김민영<span>의 아들</span></p>
         <p class="family-name">김본</p>
-        <p class="family-parents">권용웅 손경희<span>의 딸</span></p>
+        <p class="family-parents">권용웅 · 손경희<span>의 딸</span></p>
         <p class="family-name">권민성</p>
       </div>
     </section>
 
     <!-- GALLERY -->
     <section class="gallery" id="gallery" aria-label="웨딩 갤러리">
-      <h2 class="sec-title gal-title rv">Wedding Photos</h2>
-      <div class="grid" id="grid" aria-label="웨딩 갤러리">
+      <h2 class="sec-title en gal-title rv">Wedding Photos</h2>
+      <div class="grid rv" id="grid" aria-label="웨딩 갤러리">
         <button class="cell" type="button" aria-label="웨딩 사진 1"><img src="assets/gallery-01.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></button>
         <button class="cell" type="button" aria-label="웨딩 사진 2"><img src="assets/gallery-02.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></button>
         <button class="cell" type="button" aria-label="웨딩 사진 3"><img src="assets/gallery-03.jpg" alt="웨딩 사진 3" loading="lazy" decoding="async"></button>
@@ -305,9 +286,39 @@
       </div>
     </section>
 
+    <!-- WEDDING DAY -->
+    <section class="wday" id="wedding-day">
+      <h2 class="sec-title en rv">Wedding Day</h2>
+      <p class="wday-date rv">2027년 2월 28일 일요일 오전 11시</p>
+      <div class="wday-month rv d1" aria-hidden="true"><span class="num">2</span><span class="en-m">Feb</span></div>
+      <div class="cal rv d1" aria-label="2027년 2월 달력">
+        <div class="cal-head" aria-hidden="true">
+          <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="cal-body">
+          <span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+          <span class="sun">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+          <span class="sun">14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+          <span class="sun">21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+          <span class="sun dday" aria-label="2월 28일 결혼식"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.4 4.4 0 0 1 0-6.3 4.5 4.5 0 0 1 6.4 0L12 7.7l1-1a4.5 4.5 0 0 1 6.4 0 4.4 4.4 0 0 1 0 6.3Z" fill="none" stroke="#d98b96" stroke-width="1" stroke-linejoin="round"/></svg>28</span>
+        </div>
+      </div>
+      <div class="cd-rule rv" aria-hidden="true"></div>
+      <div class="countdown rv" id="countdown" aria-live="off">
+        <div class="cd-group"><span class="cd-label">Days</span><div class="cd-digits" data-unit="d"><b>0</b><b>0</b></div></div>
+        <span class="cd-colon" aria-hidden="true">:</span>
+        <div class="cd-group"><span class="cd-label">Hour</span><div class="cd-digits" data-unit="h"><b>0</b><b>0</b></div></div>
+        <span class="cd-colon" aria-hidden="true">:</span>
+        <div class="cd-group"><span class="cd-label">Min</span><div class="cd-digits" data-unit="m"><b>0</b><b>0</b></div></div>
+        <span class="cd-colon" aria-hidden="true">:</span>
+        <div class="cd-group"><span class="cd-label">Sec</span><div class="cd-digits" data-unit="s"><b>0</b><b>0</b></div></div>
+      </div>
+      <p class="cd-msg rv" id="cd-msg"></p>
+    </section>
+
     <!-- LOCATION -->
     <section class="location" id="location">
-      <h2 class="sec-title big rv">오시는 길</h2>
+      <h2 class="sec-title rv">오시는 길</h2>
       <div class="divider rv"></div>
       <p class="venue rv">라시따시어터<small>1층 그랜드볼룸 단독홀</small></p>
       <div class="venue-details rv">
@@ -322,22 +333,29 @@
           <a href="tel:0221552222">02-2155-2222</a>
         </div>
       </div>
-      <div class="transport rv">
-        <button class="map-inline map-open" type="button" aria-label="약도 크게 보기">
-          <img src="assets/map-top.png" alt="라시따시어터 약도" width="1600" height="1325" decoding="async">
-        </button>
+      <div class="transport">
+        <div class="map-box rv" id="map-box">
+          <iframe
+            src="https://maps.google.com/maps?q=%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0+%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%84%9C%EC%B4%88%EA%B5%AC+%EB%A7%A4%ED%97%8C%EB%A1%9C+16&amp;ll=37.4635,127.0369&amp;z=17&amp;hl=ko&amp;output=embed"
+            title="라시따시어터 위치 지도" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="map-links rv">
+          <a class="kakao" href="https://map.kakao.com/link/map/%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0,37.4635,127.0369" target="_blank" rel="noopener noreferrer">카카오맵</a>
+          <a class="naver" href="https://map.naver.com/p/search/%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0" target="_blank" rel="noopener noreferrer">네이버지도</a>
+          <a class="google" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0+%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EC%84%9C%EC%B4%88%EA%B5%AC+%EB%A7%A4%ED%97%8C%EB%A1%9C+16" target="_blank" rel="noopener noreferrer">구글지도</a>
+        </div>
 
-        <div class="transport-block">
+        <div class="transport-block rv">
           <h3>[네비게이션]</h3>
           <p>원하시는 앱을 선택하시면 길안내가 시작됩니다.</p>
           <div class="nav-apps">
             <a href="https://map.naver.com/p/directions/-/3zk7Et,2AHIfl,%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0,1501290445,PLACE_POI/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer">네이버지도</a>
-            <a href="https://www.tmap.co.kr/tmap2/mobile/route.jsp?name=%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0&lon=127.0369&lat=37.4624" target="_blank" rel="noopener noreferrer">티맵</a>
-            <a href="https://map.kakao.com/link/to/%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0,37.4624,127.0369" target="_blank" rel="noopener noreferrer">카카오네비</a>
+            <a href="https://www.tmap.co.kr/tmap2/mobile/route.jsp?name=%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0&lon=127.0369&lat=37.4635" target="_blank" rel="noopener noreferrer">티맵</a>
+            <a href="https://map.kakao.com/link/to/%EB%9D%BC%EC%8B%9C%EB%94%B0%EC%8B%9C%EC%96%B4%ED%84%B0,37.4635,127.0369" target="_blank" rel="noopener noreferrer">카카오네비</a>
           </div>
         </div>
 
-        <div class="transport-block">
+        <div class="transport-block rv">
           <h3>[주차]</h3>
           <p class="parking-free"><b>3시간 무료 주차</b> 가능</p>
           <ul class="parking-lines">
@@ -346,7 +364,7 @@
           </ul>
         </div>
 
-        <div class="transport-block">
+        <div class="transport-block rv">
           <h3>[지하철]</h3>
           <div class="route">
             <p class="route-title"><span class="line-dot" aria-hidden="true"></span><span class="line-tag">신분당선</span>양재시민의숲역</p>
@@ -357,7 +375,7 @@
           </div>
         </div>
 
-        <div class="transport-block bus">
+        <div class="transport-block bus rv">
           <h3>[버스]</h3>
           <div class="bus-stop">
             <p class="bus-stop-name">하이브랜드 정류장 하차</p>
@@ -381,7 +399,7 @@
 
     <!-- ACCOUNT -->
     <section class="account" id="account">
-      <h2 class="sec-title big rv">마음 전하실 곳</h2>
+      <h2 class="sec-title rv">마음 전하실 곳</h2>
       <p class="account-msg rv">저희의 새로운 시작을 축복해 주시는<br>따뜻한 마음, 감사히 간직하겠습니다.</p>
       <div class="account-list rv" id="account-list"></div>
     </section>
@@ -392,7 +410,7 @@
         <img src="assets/closing.jpg" alt="본과 민성" width="900" height="1350" loading="lazy" decoding="async">
       </span>
     </figure>
-    <footer class="footer">
+    <footer class="footer rv">
       <p class="en-names">With love, Von &amp; Minseong</p>
       <p class="date">2027.02.28</p>
       <div class="footer-actions">
@@ -401,12 +419,6 @@
       </div>
     </footer>
   </main>
-
-  <!-- MAP MODAL -->
-  <div class="modal" id="map-modal" aria-hidden="true" role="dialog" aria-label="라시따시어터 약도">
-    <button class="modal-close" id="map-close" type="button" aria-label="닫기">&times;</button>
-    <div class="zoom-wrap" id="zoom-wrap"><img class="modal-img" id="map-img" src="assets/map.png" alt="라시따시어터 약도" loading="lazy"></div>
-  </div>
 
   <!-- GALLERY MODAL -->
   <div class="modal" id="gal-modal" aria-hidden="true" role="dialog" aria-label="웨딩 사진 크게 보기">
@@ -427,13 +439,6 @@
     /* toast */
     const toast = $('#toast'); let toastT;
     function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 1800); }
-
-    /* nav */
-    const nav = $('#nav');
-    $('#menu-btn').addEventListener('click', () => { nav.classList.add('open'); nav.setAttribute('aria-hidden', 'false'); });
-    $('#nav-close').addEventListener('click', closeNav);
-    $$('a', nav).forEach(a => a.addEventListener('click', closeNav));
-    function closeNav() { nav.classList.remove('open'); nav.setAttribute('aria-hidden', 'true'); }
 
     /* accounts (window.ACCOUNTS → cards) */
     (function renderAccounts() {
@@ -488,18 +493,9 @@
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) close(); });
       return { open, close };
     }
-    const mapM = bindModal($('#map-modal'), $('#map-close'));
-    const zoomWrap = $('#zoom-wrap');
-    $('#map-img').addEventListener('click', e => {
-      const on = zoomWrap.classList.toggle('zoomed');
-      if (on) { const r = zoomWrap.getBoundingClientRect(); const rx = (e.clientX - r.left) / r.width, ry = (e.clientY - r.top) / r.height;
-        requestAnimationFrame(() => { zoomWrap.scrollLeft = zoomWrap.scrollWidth * rx - r.width / 2; zoomWrap.scrollTop = zoomWrap.scrollHeight * ry - r.height / 2; }); }
-    });
-    $('#map-close').addEventListener('click', () => zoomWrap.classList.remove('zoomed'));
-    $$('.map-open').forEach(b => b.addEventListener('click', mapM.open));
 
     /* gallery */
-    const photos = $$('#grid .cell:not(.placeholder)');
+    const photos = $$('#grid .cell');
     const galM = bindModal($('#gal-modal'), $('#gal-close')); const galImg = $('#gal-img'); const galCount = $('#gal-count'); let gi = 0;
     function showPhoto(i) { gi = (i + photos.length) % photos.length; const im = photos[gi].querySelector('img'); galImg.src = im.src; galImg.alt = im.alt; galCount.textContent = (gi + 1) + ' / ' + photos.length; }
     photos.forEach((p, i) => p.addEventListener('click', () => { showPhoto(i); galM.open(); }));
@@ -510,8 +506,34 @@
     galImg.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) showPhoto(gi + (dx < 0 ? 1 : -1)); sx = null; });
     document.addEventListener('keydown', e => { if (!$('#gal-modal').classList.contains('is-open')) return; if (e.key === 'ArrowLeft') showPhoto(gi - 1); if (e.key === 'ArrowRight') showPhoto(gi + 1); });
 
-    /* reveal on scroll */
-    const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    /* countdown — 2027.02.28 오전 11시 (KST) */
+    (function countdown() {
+      const WEDDING = new Date('2027-02-28T11:00:00+09:00').getTime();
+      const units = { d: $('[data-unit="d"]'), h: $('[data-unit="h"]'), m: $('[data-unit="m"]'), s: $('[data-unit="s"]') };
+      const msg = $('#cd-msg'); const last = {};
+      const pad = (n, len) => String(n).padStart(len, '0');
+      function setDigits(key, str) {
+        if (last[key] === str) return; last[key] = str;
+        units[key].innerHTML = str.split('').map(c => '<b>' + c + '</b>').join('');
+      }
+      function tick() {
+        const now = Date.now(); const diff = Math.max(0, WEDDING - now);
+        const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
+        setDigits('d', pad(d, 2)); setDigits('h', pad(h, 2)); setDigits('m', pad(m, 2)); setDigits('s', pad(s, 2));
+        const daysLeft = Math.ceil((WEDDING - now) / 864e5);
+        let text;
+        if (daysLeft > 0) text = '결혼식이 <b>' + daysLeft + '</b>일 남았습니다.';
+        else if (WEDDING - now > -864e5) text = '오늘, 저희 두 사람이 결혼합니다.';
+        else text = '저희 결혼식에 함께해 주셔서 감사합니다.';
+        if (last.msg !== text) { last.msg = text; msg.innerHTML = text; }
+      }
+      tick(); setInterval(tick, 1000);
+    })();
+
+    /* reveal on scroll — 내릴 때도, 다시 올릴 때도 자연스럽게 */
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      en.target.classList.toggle('is-in', en.isIntersecting);
+    }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
     $$('.rv').forEach(el => io.observe(el));
   })();
   </script>
