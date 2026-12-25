@@ -118,6 +118,10 @@
     .cell.r3-wide { grid-column: 2 / 4; grid-row: 3; }
     .cell.r3-tall { grid-column: 1; grid-row: 3; }
     .cell.full { grid-column: 1 / -1; aspect-ratio: 1800 / 938; }
+    .placeholder { display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 2px; background: var(--paper); color: var(--muted); font-size: .82rem; letter-spacing: .08em; }
+    .gal-placeholder { margin: 0 .6rem; aspect-ratio: 3 / 2; }
+    .closing-placeholder { display: grid; width: 100%; aspect-ratio: 2 / 3; }
+    [hidden] { display: none !important; }
 
     /* ───────── wedding day (calendar + countdown) ───────── */
     .wday { padding-top: 3.4rem; padding-bottom: 3.6rem; text-align: center; background: var(--bg); }
@@ -294,10 +298,11 @@
       </div>
     </section>
 
-    <!-- GALLERY (임시 숨김: 다시 보이게 하려면 아래 section의 hidden 속성만 지우면 됨) -->
-    <section class="gallery" id="gallery" aria-label="웨딩 갤러리" hidden>
+    <!-- GALLERY (사진 추가 예정: 사진을 넣을 때는 아래 placeholder를 지우고 grid의 hidden 속성을 제거) -->
+    <section class="gallery" id="gallery" aria-label="웨딩 갤러리">
       <h2 class="sec-title en gal-title rv">Wedding Photos</h2>
-      <div class="grid rv" id="grid" aria-label="웨딩 갤러리">
+      <div class="placeholder gal-placeholder rv" aria-label="사진 추가 예정"><span>사진 추가 예정</span></div>
+      <div class="grid rv" id="grid" aria-label="웨딩 갤러리" hidden>
         <button class="cell" type="button" aria-label="웨딩 사진 1"><img src="assets/gallery-01.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></button>
         <button class="cell" type="button" aria-label="웨딩 사진 2"><img src="assets/gallery-02.jpg" alt="웨딩 사진 2" loading="lazy" decoding="async"></button>
         <button class="cell" type="button" aria-label="웨딩 사진 3"><img src="assets/gallery-03.jpg" alt="웨딩 사진 3" loading="lazy" decoding="async"></button>
@@ -433,10 +438,11 @@
       <h2 class="sec-title rv">Thank You</h2>
     </section>
 
-    <!-- CLOSING (임시 숨김) -->
-    <figure class="closing rv" hidden>
+    <!-- CLOSING (사진 추가 예정: 사진을 넣을 때는 placeholder를 지우고 img의 hidden 속성을 제거) -->
+    <figure class="closing rv">
       <span class="closing-frame">
-        <img src="assets/closing.jpg" alt="본과 민성" width="900" height="1350" loading="lazy" decoding="async">
+        <span class="placeholder closing-placeholder" aria-label="사진 추가 예정"><span>사진 추가 예정</span></span>
+        <img src="assets/closing.jpg" alt="본과 민성" width="900" height="1350" loading="lazy" decoding="async" hidden>
       </span>
     </figure>
 
