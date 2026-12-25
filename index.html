@@ -35,7 +35,9 @@
   <meta name="twitter:image" content="https://vonkim.github.io/wedding-invitation/assets/og.jpg?v=3">
   <link rel="preload" href="assets/fonts/BookkMyungjo-Lt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/BookkMyungjo-Bd.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* 부크크 명조 (Bookk Myungjo) — SIL Open Font License, 자체 호스팅 */
     @font-face { font-family: "BookkMyungjo"; font-weight: 400; font-display: swap; src: url("assets/fonts/BookkMyungjo-Lt.woff2") format("woff2"); }
@@ -54,6 +56,7 @@
       --pink: #d98b96;          /* 일요일 · 하트 */
       --red-line: #d4003b;      /* 신분당선 */
       --serif: "BookkMyungjo", "Nanum Myeongjo", "Noto Serif KR", "Apple SD Gothic Neo", "Apple Myungjo", serif;
+      --display: "Cormorant Garamond", "BookkMyungjo", "Times New Roman", serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
@@ -85,8 +88,10 @@
     .hero-names { margin-top: 2.2rem; font-size: clamp(1.3rem, 5.2vw, 1.5rem); font-weight: 700; letter-spacing: .06em; color: var(--ink); line-height: 1.4; }
     .hero-names .amp { display: inline-block; vertical-align: -.1em; margin: 0 .22em; }
     .hero-names .amp svg { width: .9em; height: .9em; display: block; }
-    .hero-when { margin-top: 1.15rem; font-size: clamp(.98rem, 3.8vw, 1.06rem); letter-spacing: .02em; color: var(--body); }
-    .hero-place { margin-top: .6rem; font-size: clamp(.98rem, 3.8vw, 1.06rem); letter-spacing: .02em; color: var(--body); }
+    .hero-kicker { margin-top: 1.6rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.75rem, 7vw, 2.15rem); letter-spacing: .1em; padding-left: .1em; line-height: 1.1; color: var(--ink); text-transform: uppercase; }
+    .hero-when { margin-top: 1.1rem; font-size: clamp(.98rem, 3.8vw, 1.06rem); letter-spacing: .02em; color: var(--ink); }
+    .hero-when .sep { display: inline-block; margin: 0 .55em; color: var(--muted); font-weight: 400; transform: scaleY(1.1); }
+    .hero-place { margin-top: .5rem; font-size: clamp(.95rem, 3.7vw, 1.02rem); letter-spacing: .02em; color: var(--body); }
 
     /* ───────── message ───────── */
     .message { padding-top: 4.4rem; padding-bottom: 2.6rem; text-align: center; background: var(--bg); }
@@ -177,17 +182,18 @@
     .bus-stop li { display: flex; gap: .5rem; color: var(--body); font-size: .88rem; }
     .bus-type { flex-shrink: 0; width: 4.2em; color: var(--muted); }
 
-    /* map (Leaflet + OpenStreetMap — 확대·축소·이동 가능, 안내 팝업 없음) */
-    .map-box { position: relative; width: 100%; aspect-ratio: 1600 / 1325; margin: 1.6rem 0 0; border: 1px solid var(--line-soft); border-radius: 2px; background: #eef0ee; overflow: hidden; z-index: 0; }
-    .map-box .leaflet-container { font-family: var(--serif); }
-    .map-box .leaflet-control-attribution { font-size: 9px; background: rgba(255,255,255,.7); color: #888; }
-    .map-box .leaflet-control-attribution a { color: #888; }
-    .map-box .leaflet-bar { border: 1px solid rgba(43,42,40,.18); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-    .map-box .leaflet-bar a { color: var(--ink); font-family: Arial, sans-serif; }
-    .venue-pin { position: relative; width: 28px; height: 40px; }
-    .venue-pin svg { position: absolute; left: 0; top: 0; width: 28px; height: 40px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
-    .venue-pin .pin-label { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); padding: .1rem .5rem; border: 1px solid rgba(43,42,40,.2); border-radius: 999px; background: rgba(255,255,255,.96); font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-    .map-box + .transport-block { margin-top: 1.7rem; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); }
+    /* map (약도 이미지 — 누르면 크게 보기) */
+    .map-inline { display: block; width: 100%; margin: 1.6rem 0 0; padding: 0; border: 1px solid var(--line-soft); border-radius: 2px; background: #fff; overflow: hidden; cursor: pointer; }
+    .map-inline img { display: block; width: 100%; height: auto; }
+    .map-inline + .transport-block { margin-top: 1.7rem; padding-top: 1.5rem; border-top: 1px solid var(--line-soft); }
+    .zoom-wrap { max-width: min(100%, 600px); max-height: 90svh; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; border-radius: 2px; background: #fff; scrollbar-width: none; }
+    .zoom-wrap::-webkit-scrollbar { display: none; }
+    .zoom-wrap .modal-img { max-height: none; width: 100%; height: auto; display: block; cursor: zoom-in; }
+    .zoom-wrap.zoomed .modal-img { width: 200%; max-width: none; cursor: zoom-out; }
+
+    /* ───────── thank you ───────── */
+    .thanks { padding-top: .4rem; padding-bottom: 2.6rem; text-align: center; background: var(--bg); }
+    .thanks .sec-title { margin-bottom: 0; }
 
     /* ───────── rsvp (참석의사) ───────── */
     .rsvp { padding-top: 3rem; padding-bottom: 2.4rem; text-align: center; background: var(--bg); }
@@ -261,7 +267,8 @@
         <img src="assets/hero.jpg" alt="본과 민성의 웨딩 사진" width="1200" height="1800" decoding="async" fetchpriority="high">
       </div>
       <p class="hero-names rv d1">김본<span class="amp" aria-label="하트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.4 4.4 0 0 1 0-6.3 4.5 4.5 0 0 1 6.4 0L12 7.7l1-1a4.5 4.5 0 0 1 6.4 0 4.4 4.4 0 0 1 0 6.3Z" fill="none" stroke="#2b2a28" stroke-width="1.3" stroke-linejoin="round"/></svg></span>권민성</p>
-      <p class="hero-when rv d2">2027년 2월 28일 일요일 오전 11시</p>
+      <p class="hero-kicker rv d2">Our Wedding Day</p>
+      <p class="hero-when rv d3">2027년 02월 28일<span class="sep" aria-hidden="true">|</span>일요일<span class="sep" aria-hidden="true">|</span>오전 11:00</p>
       <p class="hero-place rv d3">라시따시어터 1층 그랜드볼룸 단독홀</p>
     </section>
 
@@ -287,8 +294,8 @@
       </div>
     </section>
 
-    <!-- GALLERY -->
-    <section class="gallery" id="gallery" aria-label="웨딩 갤러리">
+    <!-- GALLERY (임시 숨김: 다시 보이게 하려면 아래 section의 hidden 속성만 지우면 됨) -->
+    <section class="gallery" id="gallery" aria-label="웨딩 갤러리" hidden>
       <h2 class="sec-title en gal-title rv">Wedding Photos</h2>
       <div class="grid rv" id="grid" aria-label="웨딩 갤러리">
         <button class="cell" type="button" aria-label="웨딩 사진 1"><img src="assets/gallery-01.jpg" alt="웨딩 사진 1" loading="lazy" decoding="async"></button>
@@ -358,7 +365,9 @@
         </div>
       </div>
       <div class="transport">
-        <div class="map-box rv" id="map" aria-label="라시따시어터 위치 지도"></div>
+        <button class="map-inline map-open rv" type="button" aria-label="약도 크게 보기">
+          <img src="assets/map-top.png" alt="라시따시어터 약도" width="1600" height="1325" loading="lazy" decoding="async">
+        </button>
 
         <div class="transport-block rv">
           <h3>[네비게이션]</h3>
@@ -419,16 +428,17 @@
       <div class="account-list rv" id="account-list"></div>
     </section>
 
-    <!-- CLOSING -->
-    <figure class="closing rv">
+    <!-- THANK YOU -->
+    <section class="thanks" id="thanks">
+      <h2 class="sec-title rv">Thank You</h2>
+    </section>
+
+    <!-- CLOSING (임시 숨김) -->
+    <figure class="closing rv" hidden>
       <span class="closing-frame">
         <img src="assets/closing.jpg" alt="본과 민성" width="900" height="1350" loading="lazy" decoding="async">
       </span>
     </figure>
-    <footer class="footer footer-sign rv">
-      <p class="en-names">With love, Von &amp; Minseong</p>
-      <p class="date">2027.02.28</p>
-    </footer>
 
     <!-- RSVP -->
     <section class="rsvp" id="rsvp">
@@ -458,6 +468,12 @@
     </footer>
   </main>
 
+  <!-- MAP MODAL -->
+  <div class="modal" id="map-modal" aria-hidden="true" role="dialog" aria-label="라시따시어터 약도">
+    <button class="modal-close" id="map-close" type="button" aria-label="닫기">&times;</button>
+    <div class="zoom-wrap" id="zoom-wrap"><img class="modal-img" id="map-img" src="assets/map.png" alt="라시따시어터 약도" loading="lazy"></div>
+  </div>
+
   <!-- GALLERY MODAL -->
   <div class="modal" id="gal-modal" aria-hidden="true" role="dialog" aria-label="웨딩 사진 크게 보기">
     <button class="modal-close" id="gal-close" type="button" aria-label="닫기">&times;</button>
@@ -470,7 +486,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="firebase-config.js"></script>
-  <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script>
   (function () {
     const $ = (s, r) => (r || document).querySelector(s);
@@ -534,10 +549,21 @@
       return { open, close };
     }
 
+    /* map modal (약도 크게 보기 + 탭 확대) */
+    const mapM = bindModal($('#map-modal'), $('#map-close'));
+    const zoomWrap = $('#zoom-wrap');
+    $('#map-img').addEventListener('click', e => {
+      const on = zoomWrap.classList.toggle('zoomed');
+      if (on) { const r = zoomWrap.getBoundingClientRect(); const rx = (e.clientX - r.left) / r.width, ry = (e.clientY - r.top) / r.height;
+        requestAnimationFrame(() => { zoomWrap.scrollLeft = zoomWrap.scrollWidth * rx - r.width / 2; zoomWrap.scrollTop = zoomWrap.scrollHeight * ry - r.height / 2; }); }
+    });
+    $('#map-close').addEventListener('click', () => zoomWrap.classList.remove('zoomed'));
+    $$('.map-open').forEach(b => b.addEventListener('click', mapM.open));
+
     /* gallery */
     const photos = $$('#grid .cell');
     const galM = bindModal($('#gal-modal'), $('#gal-close')); const galImg = $('#gal-img'); const galCount = $('#gal-count'); let gi = 0;
-    function showPhoto(i) { gi = (i + photos.length) % photos.length; const im = photos[gi].querySelector('img'); galImg.src = im.src; galImg.alt = im.alt; galCount.textContent = (gi + 1) + ' / ' + photos.length; }
+    function showPhoto(i) { if (!photos.length) return; gi = (i + photos.length) % photos.length; const im = photos[gi].querySelector('img'); galImg.src = im.src; galImg.alt = im.alt; galCount.textContent = (gi + 1) + ' / ' + photos.length; }
     photos.forEach((p, i) => p.addEventListener('click', () => { showPhoto(i); galM.open(); }));
     $('#gal-prev').addEventListener('click', () => showPhoto(gi - 1));
     $('#gal-next').addEventListener('click', () => showPhoto(gi + 1));
@@ -568,25 +594,6 @@
         if (last.msg !== text) { last.msg = text; msg.innerHTML = text; }
       }
       tick(); setInterval(tick, 1000);
-    })();
-
-    /* map — Leaflet + OpenStreetMap (키 불필요) */
-    (function initMap() {
-      const el = $('#map'); if (!el || !window.L) return;
-      const VENUE = { name: '라시따시어터', lat: 37.4635, lng: 127.0369 };
-      const KAKAO_URL = 'https://map.kakao.com/link/map/' + encodeURIComponent(VENUE.name) + ',' + VENUE.lat + ',' + VENUE.lng;
-      const map = L.map(el, { center: [VENUE.lat, VENUE.lng], zoom: 17, minZoom: 13, maxZoom: 19, scrollWheelZoom: false, attributionControl: true, zoomControl: true });
-      map.attributionControl.setPrefix(false);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
-      const icon = L.divIcon({ className: '', iconSize: [28, 40], iconAnchor: [14, 40], html:
-        '<div class="venue-pin"><span class="pin-label">' + VENUE.name + '</span>' +
-        '<svg viewBox="0 0 28 40" aria-hidden="true"><path d="M14 1C7 1 1.5 6.5 1.5 13.5 1.5 23 14 39 14 39s12.5-16 12.5-25.5C26.5 6.5 21 1 14 1z" fill="#2b2a28"/><circle cx="14" cy="13.5" r="5" fill="#fff"/></svg></div>' });
-      L.marker([VENUE.lat, VENUE.lng], { icon, keyboard: false, title: VENUE.name }).addTo(map)
-        .on('click', () => window.open(KAKAO_URL, '_blank', 'noopener'));
-      // 스크롤로 지도 위를 지나갈 때 휠은 페이지 스크롤, 지도를 클릭하면 휠 확대 허용
-      map.on('click', () => map.scrollWheelZoom.enable());
-      map.on('mouseout', () => map.scrollWheelZoom.disable());
-      setTimeout(() => map.invalidateSize(), 300);
     })();
 
     /* rsvp — Firebase Firestore (firebase-config.js 설정 시 저장) */
