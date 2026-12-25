@@ -238,7 +238,7 @@
     .footer .en-names { font-size: 1rem; letter-spacing: .06em; }
     .footer .date { letter-spacing: .14em; font-size: .95rem; color: var(--body); }
     .footer-actions { display: flex; flex-direction: column; align-items: center; gap: .55rem; margin-top: 1.2rem; }
-    .footer-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.35rem; padding: .45rem 1.15rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: .8rem; cursor: pointer; letter-spacing: .04em; }
+    .footer-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; width: min(72%, 13rem); min-height: 2.35rem; padding: .45rem 1rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: .8rem; cursor: pointer; letter-spacing: .04em; }
     .footer-btn svg { width: .92em; height: .92em; }
 
     /* ───────── modals / toast ───────── */
@@ -457,7 +457,7 @@
         <button class="rsvp-submit" type="submit">전달하기</button>
         <p class="rsvp-note" id="rsvp-note" aria-live="polite"></p>
       </form>
-      <p class="photo-note rv">예식장에 포토부스가 준비되어 있어요.<br>즐거운 순간, 사진으로 남기고 가세요 :)</p>
+      <p class="photo-note rv">예식장에 포토부스가 준비되어 있습니다.<br>즐거운 순간, 사진으로 남기고 가세요 :)</p>
     </section>
 
     <footer class="footer footer-actions-wrap rv">
@@ -612,6 +612,7 @@
       }
       btns.forEach(b => b.addEventListener('click', () => {
         attending = b.dataset.attend === 'yes'; paint(); note.textContent = '';
+        if (!attending) { form.classList.remove('open'); return; }   // 불참석: 표시만 하고 입력칸 없음
         form.classList.add('open'); setTimeout(() => nameI.focus({ preventScroll: true }), 350);
       }));
       sides.forEach(b => b.addEventListener('click', () => { side = (side === b.dataset.side) ? '' : b.dataset.side; paint(); }));
