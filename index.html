@@ -192,17 +192,17 @@
     .zoom-wrap.zoomed .modal-img { width: 200%; max-width: none; cursor: zoom-out; }
 
     /* ───────── thank you ───────── */
-    .thanks { padding-top: .4rem; padding-bottom: 2.6rem; text-align: center; background: var(--bg); }
+    .thanks { padding-top: 3.2rem; padding-bottom: 3.2rem; text-align: center; background: var(--bg); border-top: 1px solid var(--line-soft); }
     .thanks .sec-title { margin-bottom: 0; }
 
     /* ───────── rsvp (참석의사) ───────── */
-    .rsvp { padding-top: 3rem; padding-bottom: 2.4rem; text-align: center; background: var(--bg); }
+    .rsvp { padding-top: 3.4rem; padding-bottom: 2.6rem; text-align: center; background: var(--bg); border-top: 1px solid var(--line-soft); }
     .rsvp .sec-title { margin-bottom: 1.4rem; }
     .rsvp-choice { display: flex; justify-content: center; gap: .5rem; max-width: 360px; margin: 0 auto; }
     .rsvp-btn { flex: 1; min-height: 2.9rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--ink); font-size: .92rem; letter-spacing: .04em; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
     .rsvp-btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .rsvp-form { max-width: 360px; margin: 0 auto; overflow: hidden; max-height: 0; opacity: 0; transition: max-height .5s ease, opacity .4s ease, margin .4s ease; }
-    .rsvp-form.open { max-height: 24rem; opacity: 1; margin-top: 1rem; }
+    .rsvp-form { max-width: 360px; margin: 0 auto; overflow: hidden; max-height: 0; opacity: 0; visibility: hidden; transition: max-height .5s ease, opacity .4s ease, margin .4s ease, visibility 0s linear .5s; }
+    .rsvp-form.open { max-height: 24rem; opacity: 1; visibility: visible; margin-top: 1rem; transition-delay: 0s; }
     .rsvp-side { display: flex; gap: .4rem; margin-bottom: .5rem; }
     .rsvp-side button { flex: 1; min-height: 2.3rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--body); font-size: .82rem; cursor: pointer; }
     .rsvp-side button.on { border-color: var(--ink); color: var(--ink); background: var(--paper); }
@@ -213,7 +213,7 @@
     .rsvp-submit:disabled { opacity: .5; cursor: default; }
     .rsvp-note { min-height: 1.2rem; margin-top: .5rem; font-size: .8rem; color: var(--pink); }
     .rsvp-note:empty { display: none; }
-    .photo-note { margin: 2.4rem auto 0; max-width: 26rem; font-size: clamp(.92rem, 3.6vw, 1rem); line-height: 2; color: var(--ink); }
+    .photo-note { margin: 3.6rem auto 0; max-width: 26rem; font-size: clamp(.92rem, 3.6vw, 1rem); line-height: 2; color: var(--ink); }
 
     /* ───────── account ───────── */
     .account { padding-top: 3.4rem; padding-bottom: 3.2rem; text-align: center; background: var(--bg); }
@@ -612,7 +612,7 @@
       }
       btns.forEach(b => b.addEventListener('click', () => {
         attending = b.dataset.attend === 'yes'; paint(); note.textContent = '';
-        if (!attending) { form.classList.remove('open'); return; }   // 불참석: 표시만 하고 입력칸 없음
+        if (!attending) { form.classList.remove('open'); nameI.blur(); phoneI.blur(); return; }   // 불참석: 표시만, 입력칸은 절대 열리지 않음
         form.classList.add('open'); setTimeout(() => nameI.focus({ preventScroll: true }), 350);
       }));
       sides.forEach(b => b.addEventListener('click', () => { side = (side === b.dataset.side) ? '' : b.dataset.side; paint(); }));
