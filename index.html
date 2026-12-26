@@ -613,10 +613,8 @@
       const form = $('#rsvp-form'); if (!form) return;
       const btns = $$('.rsvp-btn'); const sides = $$('.rsvp-side button');
       const nameI = form.elements.name, phoneI = form.elements.phone, submitB = $('.rsvp-submit', form), note = $('#rsvp-note');
-      const KEY = 'rsvp-v1';
-      let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-      let attending = null, side = '';
-      if (saved) { attending = saved.attending; side = saved.side || ''; nameI.value = saved.name || ''; phoneI.value = saved.phone || ''; paint(); }
+      try { localStorage.removeItem('rsvp-v1'); } catch (e) {}   // 예전 버전이 기기에 남겨둔 응답 정리
+      let attending = null, side = '';   // 항상 아무것도 선택되지 않은 상태로 시작
 
       function paint() {
         btns.forEach(b => b.classList.toggle('on', attending !== null && (b.dataset.attend === 'yes') === attending));
@@ -668,17 +666,10 @@
         submitB.disabled = true;
         try {
           const { db, fs } = await getDb();
-          const id = (saved && saved.id) || uuid();
-          const ref = fs.doc(db, 'rsvps', id);
-          const data = { name, phone, attending, side, updatedAt: fs.serverTimestamp() };
-          let done = false;
-          if (saved && saved.id) {   // 이전 응답 수정. 관리자가 지운 뒤라면 아래에서 새로 생성
-            try { await fs.updateDoc(ref, data); done = true; } catch (e) { if (e && e.code && e.code !== 'not-found') throw e; }
-          }
-          if (!done) await fs.setDoc(ref, { ...data, createdAt: fs.serverTimestamp() });
-          saved = { id, name, phone, attending, side }; localStorage.setItem(KEY, JSON.stringify(saved));
+          await fs.setDoc(fs.doc(db, 'rsvps', uuid()), { name, phone, attending, side, createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp() });
+          attending = null; side = ''; nameI.value = ''; phoneI.value = '';   // 전송 후 초기화 (다음 사람이 같은 기기로 봐도 비어 있음)
           form.classList.remove('open'); paint();
-          toast(attending ? '참석 의사가 전달되었습니다.' : '불참석 의사가 전달되었습니다.');
+          toast('참석 의사가 전달되었습니다.');
         } catch (err) {
           note.textContent = '전달에 실패했습니다. 잠시 후 다시 시도해 주세요.';
         } finally { submitB.disabled = false; }
