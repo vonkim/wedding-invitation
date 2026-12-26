@@ -213,6 +213,7 @@
     .rsvp-form input { display: block; width: 100%; min-height: 2.75rem; margin-top: .45rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; font: inherit; font-size: .95rem; color: var(--ink); letter-spacing: .02em; outline: none; -webkit-appearance: none; }
     .rsvp-form input::placeholder { color: #b5b0a9; }
     .rsvp-form input:focus { border-color: var(--ink); }
+    .rsvp-form:not(.attend) .rsvp-attend-only { display: none; }   /* 동행인 수: 참석일 때만 표시 */
     .rsvp-submit { display: block; width: 100%; min-height: 2.75rem; margin-top: .6rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff; font-size: .92rem; letter-spacing: .06em; cursor: pointer; }
     .rsvp-submit:disabled { opacity: .5; cursor: default; }
     .rsvp-note { min-height: 1.2rem; margin-top: .5rem; font-size: .8rem; color: var(--pink); }
@@ -466,6 +467,7 @@
         </div>
         <input name="name" type="text" placeholder="성함" maxlength="20" autocomplete="name" aria-label="성함">
         <input name="phone" type="tel" inputmode="numeric" placeholder="연락처" maxlength="13" autocomplete="tel" aria-label="연락처">
+        <input name="companions" class="rsvp-attend-only" type="tel" inputmode="numeric" placeholder="동행인 수 (본인 제외)" maxlength="2" autocomplete="off" aria-label="동행인 수 (본인 제외)">
         <button class="rsvp-submit" type="submit">전달하기</button>
         <p class="rsvp-note" id="rsvp-note" aria-live="polite"></p>
       </form>
@@ -612,7 +614,7 @@
     (function rsvp() {
       const form = $('#rsvp-form'); if (!form) return;
       const btns = $$('.rsvp-btn'); const sides = $$('.rsvp-side button');
-      const nameI = form.elements.name, phoneI = form.elements.phone, submitB = $('.rsvp-submit', form), note = $('#rsvp-note');
+      const nameI = form.elements.name, phoneI = form.elements.phone, compI = form.elements.companions, submitB = $('.rsvp-submit', form), note = $('#rsvp-note');
       try { localStorage.removeItem('rsvp-v1'); } catch (e) {}   // 예전 버전이 기기에 남겨둔 응답 정리
       let attending = null, side = '';   // 항상 아무것도 선택되지 않은 상태로 시작
 
@@ -622,14 +624,17 @@
       }
       btns.forEach(b => b.addEventListener('click', () => {
         attending = b.dataset.attend === 'yes'; paint(); note.textContent = '';
-        if (!attending) { form.classList.remove('open'); nameI.blur(); phoneI.blur(); return; }   // 불참석: 표시만, 입력칸은 절대 열리지 않음
-        form.classList.add('open'); setTimeout(() => nameI.focus({ preventScroll: true }), 350);
+        form.classList.toggle('attend', attending);   // 동행인 수 칸은 참석일 때만
+        const wasOpen = form.classList.contains('open');
+        form.classList.add('open'); if (!wasOpen) setTimeout(() => nameI.focus({ preventScroll: true }), 350);
       }));
       sides.forEach(b => b.addEventListener('click', () => { side = (side === b.dataset.side) ? '' : b.dataset.side; paint(); }));
       phoneI.addEventListener('input', () => {
         const d = phoneI.value.replace(/\D/g, '').slice(0, 11);
         phoneI.value = d.length > 7 ? d.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3') : d.length > 3 ? d.replace(/(\d{3})(\d+)/, '$1-$2') : d;
       });
+
+      compI.addEventListener('input', () => { compI.value = compI.value.replace(/\D/g, '').slice(0, 2); });
 
       function configured() {
         const c = window.FIREBASE_CONFIG;
@@ -658,7 +663,7 @@
 
       form.addEventListener('submit', async e => {
         e.preventDefault(); note.textContent = '';
-        const name = nameI.value.trim(), phone = phoneI.value.trim();
+        const name = nameI.value.trim(), phone = phoneI.value.trim(), companions = attending ? (parseInt(compI.value, 10) || 0) : 0;
         if (attending === null) { note.textContent = '참석 또는 불참석을 먼저 선택해 주세요.'; return; }
         if (!name) { note.textContent = '성함을 입력해 주세요.'; nameI.focus(); return; }
         if (attending && phone.replace(/\D/g, '').length < 10) { note.textContent = '연락처를 확인해 주세요.'; phoneI.focus(); return; }
@@ -666,10 +671,11 @@
         submitB.disabled = true;
         try {
           const { db, fs } = await getDb();
-          await fs.setDoc(fs.doc(db, 'rsvps', uuid()), { name, phone, attending, side, createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp() });
-          attending = null; side = ''; nameI.value = ''; phoneI.value = '';   // 전송 후 초기화 (다음 사람이 같은 기기로 봐도 비어 있음)
-          form.classList.remove('open'); paint();
-          toast('참석 의사가 전달되었습니다.');
+          await fs.setDoc(fs.doc(db, 'rsvps', uuid()), { name, phone, attending, side, companions, createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp() });
+          const msg = attending ? '참석 의사가 전달되었습니다.' : '불참석 의사가 전달되었습니다.';
+          attending = null; side = ''; nameI.value = ''; phoneI.value = ''; compI.value = '';   // 전송 후 초기화 (다음 사람이 같은 기기로 봐도 비어 있음)
+          form.classList.remove('open', 'attend'); paint();
+          toast(msg);
         } catch (err) {
           note.textContent = '전달에 실패했습니다. 잠시 후 다시 시도해 주세요.';
         } finally { submitB.disabled = false; }
