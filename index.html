@@ -217,6 +217,12 @@
     .rsvp-submit:disabled { opacity: .5; cursor: default; }
     .rsvp-note { min-height: 1.2rem; margin-top: .5rem; font-size: .8rem; color: var(--pink); }
     .rsvp-note:empty { display: none; }
+    /* toast — 참석 의사 전달 완료 알림 (잠깐 떴다가 사라짐) */
+    .toast { position: fixed; left: 50%; bottom: 2.4rem; z-index: 50; transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+      padding: .75rem 1.3rem; border-radius: 2px; background: rgba(43, 42, 40, .94); color: #fff;
+      font-family: var(--serif); font-size: .86rem; letter-spacing: .04em; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.14);
+      transition: opacity .35s ease, transform .35s ease; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .photo-note { margin: 3.6rem auto 0; max-width: 26rem; font-size: clamp(.92rem, 3.6vw, 1rem); line-height: 2; color: var(--ink); }
 
     /* ───────── account ───────── */
@@ -643,6 +649,13 @@
         });
         return dbP;
       }
+      let toastT = null;
+      function toast(text) {
+        const el = $('#toast'); if (!el) return;
+        el.textContent = text; clearTimeout(toastT);
+        requestAnimationFrame(() => el.classList.add('show'));
+        toastT = setTimeout(() => el.classList.remove('show'), 2200);
+      }
       function uuid() { return (crypto.randomUUID ? crypto.randomUUID() : 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); }
 
       form.addEventListener('submit', async e => {
@@ -661,6 +674,7 @@
           await fs.setDoc(fs.doc(db, 'rsvps', id), data, { merge: true });
           saved = { id, name, phone, attending, side }; localStorage.setItem(KEY, JSON.stringify(saved));
           form.classList.remove('open'); paint();
+          toast(attending ? '참석 의사가 전달되었습니다.' : '불참석 의사가 전달되었습니다.');
         } catch (err) {
           note.textContent = '전달에 실패했습니다. 잠시 후 다시 시도해 주세요.';
         } finally { submitB.disabled = false; }
@@ -674,5 +688,6 @@
     $$('.rv').forEach(el => io.observe(el));
   })();
   </script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
