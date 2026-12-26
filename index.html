@@ -469,7 +469,7 @@
         <button class="rsvp-submit" type="submit">전달하기</button>
         <p class="rsvp-note" id="rsvp-note" aria-live="polite"></p>
       </form>
-      <p class="photo-note rv">예식장에 포토부스가 준비되어 있습니다.<br>즐거운 순간, 사진으로 남기고 가세요 :)</p>
+      <p class="photo-note rv">예식장에 포토부스가 준비되어 있습니다.<br>즐거운 순간을 사진으로 남겨주세요 :)</p>
     </section>
 
     <footer class="footer footer-actions-wrap rv">
@@ -669,9 +669,13 @@
         try {
           const { db, fs } = await getDb();
           const id = (saved && saved.id) || uuid();
+          const ref = fs.doc(db, 'rsvps', id);
           const data = { name, phone, attending, side, updatedAt: fs.serverTimestamp() };
-          if (!(saved && saved.id)) data.createdAt = fs.serverTimestamp();
-          await fs.setDoc(fs.doc(db, 'rsvps', id), data, { merge: true });
+          let done = false;
+          if (saved && saved.id) {   // 이전 응답 수정. 관리자가 지운 뒤라면 아래에서 새로 생성
+            try { await fs.updateDoc(ref, data); done = true; } catch (e) { if (e && e.code && e.code !== 'not-found') throw e; }
+          }
+          if (!done) await fs.setDoc(ref, { ...data, createdAt: fs.serverTimestamp() });
           saved = { id, name, phone, attending, side }; localStorage.setItem(KEY, JSON.stringify(saved));
           form.classList.remove('open'); paint();
           toast(attending ? '참석 의사가 전달되었습니다.' : '불참석 의사가 전달되었습니다.');
