@@ -220,8 +220,10 @@
     .thanks-msg { margin: 0 auto; max-width: 26rem; font-size: .92rem; line-height: 1.9; color: var(--body); }
 
     /* ───────── rsvp (참석의사) ───────── */
-    .rsvp { padding-top: 3.4rem; padding-bottom: 2.6rem; text-align: center; background: var(--bg); border-top: 1px solid var(--line-soft); }
-    .rsvp .sec-title { margin-bottom: 1.4rem; }
+    .rsvp { padding: 3.6rem 1.4rem 3.2rem; text-align: center; background: var(--bg); }
+    /* 참석의사 블록을 계좌 카드와 같은 종이색 둥근 박스로 묶어 별도 섹션처럼 */
+    .rsvp-box { max-width: 400px; margin: 0 auto; padding: 2rem 1.2rem 1.8rem; background: var(--paper); border: 1px solid var(--line-soft); border-radius: 18px; }
+    .rsvp .sec-title { margin-bottom: 1.3rem; }
     .rsvp-choice { display: flex; justify-content: center; gap: .5rem; max-width: 360px; margin: 0 auto; }
     /* 무채색 기본 + 선택한 항목 앞에만 핑크 하트 (달력 28일 하트 색) */
     .rsvp-btn { flex: 1; min-height: 2.9rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--muted); font-size: .92rem; letter-spacing: .04em; cursor: pointer; transition: color .25s, border-color .25s; }
@@ -487,8 +489,9 @@
 
     <!-- RSVP -->
     <section class="rsvp" id="rsvp">
-      <h2 class="sec-title rv">참석의사 표시하기</h2>
-      <div class="rsvp-choice rv">
+      <div class="rsvp-box rv">
+      <h2 class="sec-title">참석의사 표시하기</h2>
+      <div class="rsvp-choice">
         <button class="rsvp-btn" type="button" data-attend="yes">참석</button>
         <button class="rsvp-btn" type="button" data-attend="no">불참석</button>
       </div>
@@ -503,6 +506,7 @@
         <button class="rsvp-submit" type="submit">전달하기</button>
         <p class="rsvp-note" id="rsvp-note" aria-live="polite"></p>
       </form>
+      </div>
     </section>
 
     <footer class="footer footer-actions-wrap rv">
