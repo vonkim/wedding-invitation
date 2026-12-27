@@ -26,18 +26,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="김본 ♥ 권민성 결혼식에 초대합니다">
   <meta property="og:description" content="2027.02.28 일요일 오전 11시 · 라시따시어터 1층 그랜드볼룸">
-  <meta property="og:image" content="https://vonkim.github.io/wedding-invitation/assets/og.jpg?v=3">
+  <meta property="og:image" content="https://vonkim.github.io/wedding-invitation/assets/og.jpg?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="김본 ♥ 권민성 결혼식에 초대합니다">
   <meta name="twitter:description" content="2027.02.28 일요일 오전 11시 · 라시따시어터 1층 그랜드볼룸">
-  <meta name="twitter:image" content="https://vonkim.github.io/wedding-invitation/assets/og.jpg?v=3">
+  <meta name="twitter:image" content="https://vonkim.github.io/wedding-invitation/assets/og.jpg?v=4">
   <link rel="preload" href="assets/fonts/BookkMyungjo-Lt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/BookkMyungjo-Bd.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
     /* 부크크 명조 (Bookk Myungjo) — SIL Open Font License, 자체 호스팅 */
     @font-face { font-family: "BookkMyungjo"; font-weight: 400; font-display: swap; src: url("assets/fonts/BookkMyungjo-Lt.woff2") format("woff2"); }
@@ -57,6 +57,7 @@
       --red-line: #d4003b;      /* 신분당선 */
       --serif: "BookkMyungjo", "Nanum Myeongjo", "Noto Serif KR", "Apple SD Gothic Neo", "Apple Myungjo", serif;
       --display: "Cormorant Garamond", "BookkMyungjo", "Times New Roman", serif;
+      --script: "Great Vibes", "Allura", "Brush Script MT", cursive;   /* 메인 사진 위 손글씨 */
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
@@ -82,9 +83,24 @@
     .divider { width: 32px; height: 1px; background: var(--accent); margin: 0 auto; opacity: .7; }
 
     /* ───────── hero ───────── */
-    .hero { padding-top: 3.6rem; padding-bottom: 4.4rem; text-align: center; background: var(--bg); }
-    .hero-photo { position: relative; width: min(64%, 300px); aspect-ratio: 10 / 21; margin: 0 auto; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--accent-soft); }
+    .hero { padding: 0 0 4.4rem; text-align: center; background: var(--bg); }
+    .hero > p { padding-left: 1.1rem; padding-right: 1.1rem; }
+    .hero-photo { position: relative; width: 100%; aspect-ratio: 961 / 1440; margin: 0 auto; overflow: hidden; background: var(--accent-soft); }
     .hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+    /* "We're getting Married!" — 사진 위 빈 벽에 손글씨처럼 왼쪽에서 오른쪽으로 써지는 문구 (한 번 써지면 그대로 유지) */
+    .hero-script { position: absolute; left: 0; right: 0; top: 7.5%; margin: 0; text-align: center; font-family: var(--script); font-weight: 400;
+      font-size: clamp(2.8rem, 12.8vw, 4.3rem); line-height: 1.02; color: var(--pink); -webkit-text-stroke: .45px var(--pink); paint-order: stroke fill; transform: rotate(-4deg); pointer-events: none; user-select: none; }
+    .hs-line { display: inline-block; padding: .05em .3em .14em; opacity: 0;
+      -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 43.5%); mask-image: linear-gradient(90deg, #000 40%, transparent 43.5%);
+      -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-position: 72% 0; mask-position: 72% 0; }
+    .hero-script.write .hs-l1 { animation: hs-write 1.9s cubic-bezier(.45,.05,.55,.95) .15s forwards; }
+    .hero-script.write .hs-l2 { animation: hs-write 1.3s cubic-bezier(.45,.05,.55,.95) 2.15s forwards; }
+    @keyframes hs-write {
+      from { opacity: 1; -webkit-mask-position: 72% 0; mask-position: 72% 0; }
+      to   { opacity: 1; -webkit-mask-position: 0% 0;  mask-position: 0% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hs-line { opacity: 1; -webkit-mask-image: none; mask-image: none; animation: none !important; } }
     .hero-names { margin-top: 2.2rem; font-size: clamp(1.3rem, 5.2vw, 1.5rem); font-weight: 700; letter-spacing: .06em; color: var(--ink); line-height: 1.4; }
     .hero-names .amp { display: inline-block; vertical-align: -.1em; margin: 0 .22em; }
     .hero-names .amp svg { width: .9em; height: .9em; display: block; }
@@ -120,7 +136,6 @@
     .cell.full { grid-column: 1 / -1; aspect-ratio: 1800 / 938; }
     .placeholder { display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 2px; background: var(--paper); color: var(--muted); font-size: .82rem; letter-spacing: .08em; }
     .gal-placeholder { margin: 0 .6rem; aspect-ratio: 3 / 2; }
-    .closing-placeholder { display: grid; width: 100%; aspect-ratio: 2 / 3; }
     [hidden] { display: none !important; }
 
     /* ───────── wedding day (calendar + countdown) ───────── */
@@ -204,17 +219,17 @@
     .rsvp .sec-title { margin-bottom: 1.4rem; }
     .rsvp-choice { display: flex; justify-content: center; gap: .5rem; max-width: 360px; margin: 0 auto; }
     .rsvp-btn { flex: 1; min-height: 2.9rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--ink); font-size: .92rem; letter-spacing: .04em; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
-    .rsvp-btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .rsvp-btn.on { background: var(--pink); color: #fff; border-color: var(--pink); }
     .rsvp-form { max-width: 360px; margin: 0 auto; overflow: hidden; max-height: 0; opacity: 0; visibility: hidden; transition: max-height .5s ease, opacity .4s ease, margin .4s ease, visibility 0s linear .5s; }
     .rsvp-form.open { max-height: 24rem; opacity: 1; visibility: visible; margin-top: 1rem; transition-delay: 0s; }
     .rsvp-side { display: flex; gap: .4rem; margin-bottom: .5rem; }
     .rsvp-side button { flex: 1; min-height: 2.3rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--body); font-size: .82rem; cursor: pointer; }
-    .rsvp-side button.on { border-color: var(--ink); color: var(--ink); background: var(--paper); }
+    .rsvp-side button.on { border-color: var(--pink); color: var(--pink); background: #fdf3f4; }
     .rsvp-form input { display: block; width: 100%; min-height: 2.75rem; margin-top: .45rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 2px; background: #fff; font: inherit; font-size: .95rem; color: var(--ink); letter-spacing: .02em; outline: none; -webkit-appearance: none; }
     .rsvp-form input::placeholder { color: #b5b0a9; }
-    .rsvp-form input:focus { border-color: var(--ink); }
+    .rsvp-form input:focus { border-color: var(--pink); }
     .rsvp-form:not(.attend) .rsvp-attend-only { display: none; }   /* 동행인 수: 참석일 때만 표시 */
-    .rsvp-submit { display: block; width: 100%; min-height: 2.75rem; margin-top: .6rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff; font-size: .92rem; letter-spacing: .06em; cursor: pointer; }
+    .rsvp-submit { display: block; width: 100%; min-height: 2.75rem; margin-top: .6rem; border: 1px solid var(--pink); border-radius: 2px; background: var(--pink); color: #fff; font-size: .92rem; letter-spacing: .06em; cursor: pointer; }
     .rsvp-submit:disabled { opacity: .5; cursor: default; }
     .rsvp-note { min-height: 1.2rem; margin-top: .5rem; font-size: .8rem; color: var(--pink); }
     .rsvp-note:empty { display: none; }
@@ -241,8 +256,9 @@
 
     /* ───────── closing / footer ───────── */
     .closing { margin: 0; padding: 1.4rem 1.4rem .2rem; text-align: center; background: var(--bg); }
-    .closing-frame { position: relative; display: block; width: min(56%, 250px); margin: 0 auto; }
-    .closing img { display: block; width: 100%; height: auto; }
+    /* 아치 사진: 원본 가로 전체가 보이고, 위쪽은 머리 살짝 위에서 잘리도록 (20:27 비율, 사진 아래쪽 기준 정렬) */
+    .closing-frame { position: relative; display: block; width: min(72%, 340px); aspect-ratio: 20 / 27; margin: 0 auto; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--accent-soft); }
+    .closing img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
     .footer { padding: 1.4rem 1.4rem calc(4rem + env(safe-area-inset-bottom)); text-align: center; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.8; }
     .footer.footer-sign { padding-bottom: .2rem; }
     .footer.footer-actions-wrap { padding-top: .2rem; }
@@ -275,7 +291,8 @@
     <!-- HERO -->
     <section class="hero" id="invitation">
       <div class="hero-photo rv">
-        <img src="assets/hero.jpg" alt="본과 민성의 웨딩 사진" width="1200" height="1800" decoding="async" fetchpriority="high">
+        <img src="assets/hero.jpg?v=2" id="hero-img" alt="본과 민성의 웨딩 사진" width="961" height="1440" decoding="async" fetchpriority="high">
+        <div class="hero-script" id="hero-script" role="img" aria-label="We're getting married!"><span class="hs-line hs-l1" aria-hidden="true">We're getting</span><br><span class="hs-line hs-l2" aria-hidden="true">Married!</span></div>
       </div>
       <p class="hero-names rv d1">김본<span class="amp" aria-label="하트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.4 4.4 0 0 1 0-6.3 4.5 4.5 0 0 1 6.4 0L12 7.7l1-1a4.5 4.5 0 0 1 6.4 0 4.4 4.4 0 0 1 0 6.3Z" fill="none" stroke="#2b2a28" stroke-width="1.3" stroke-linejoin="round"/></svg></span>권민성</p>
       <p class="hero-kicker rv d2">Our Wedding Day</p>
@@ -445,11 +462,10 @@
       <h2 class="sec-title rv">Thank You</h2>
     </section>
 
-    <!-- CLOSING (사진 추가 예정: 사진을 넣을 때는 placeholder를 지우고 img의 hidden 속성을 제거) -->
+    <!-- CLOSING — Thank You 아래 아치 사진 (예전 메인 사진) -->
     <figure class="closing rv">
       <span class="closing-frame">
-        <span class="placeholder closing-placeholder" aria-label="사진 추가 예정"><span>사진 추가 예정</span></span>
-        <img src="assets/closing.jpg" alt="본과 민성" width="900" height="1350" loading="lazy" decoding="async" hidden>
+        <img src="assets/closing-arch.jpg" alt="본과 민성" width="1200" height="1800" loading="lazy" decoding="async">
       </span>
     </figure>
 
@@ -680,6 +696,15 @@
           note.textContent = '전달에 실패했습니다. 잠시 후 다시 시도해 주세요.';
         } finally { submitB.disabled = false; }
       });
+    })();
+
+    /* hero script — "We're getting Married!" 손글씨 쓰기 효과 (폰트·사진 준비 후 한 번만 실행, 이후 그대로 유지) */
+    (function heroScript() {
+      const el = $('#hero-script'), img = $('#hero-img'); if (!el) return;
+      const fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('1em "Great Vibes"').catch(() => {}) : Promise.resolve();
+      const imgReady = (img && !img.complete) ? new Promise(r => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }) : Promise.resolve();
+      const timeout = new Promise(r => setTimeout(r, 3000));
+      Promise.race([Promise.all([fontReady, imgReady]), timeout]).then(() => setTimeout(() => el.classList.add('write'), 450));
     })();
 
     /* reveal on scroll — 내릴 때도, 다시 올릴 때도 자연스럽게 */
